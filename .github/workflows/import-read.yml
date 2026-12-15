@@ -1,0 +1,25 @@
+name: Import verified READ source tree
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-read.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release digest and expand project files
+        run: |
+          set -euo pipefail
+          echo '29f5fe61af3d86e5722da64bed42b3ac4878c1290ae22bb2c746d13526ce1895  READ-source.zip' | sha256sum --check
+          unzip -qo READ-source.zip
+          node tests/verify_site.cjs
+          git add .gitignore azure docs examples media reports src tests tools vision web
+          git rm READ-source.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish READ training, inference, source examples and auditable results'
+          git push origin HEAD:main

@@ -1,0 +1,6459 @@
+{
+  "status": "done",
+  "provenance": {
+    "pipeline": "bard-prefix-v1",
+    "scriptSha256": "b965e2d1e7b922adefbcbaee3683f34f3eecaafe392a0774c612b815ff5fc404",
+    "captionsSha256": "c7cc1ce2ae7fb226608b9ba25d209b5a39fdc91f29503bdb2e0761d7027a7131",
+    "sampleSha256": "eb0c6c54ddf472ea2c615375cc9500c110dfd058de624bffe7ea6a9b3dd9f1a1",
+    "seed": 19041,
+    "videoBase": "https://huggingface.co/datasets/GabrieleGiudici/BARD/resolve/37196c0f28f72c14c2923768eaaac1f9eee0515e",
+    "prefixSeconds": 0.8,
+    "featureHz": 10,
+    "versions": {
+      "opencv": "5.1.0",
+      "numpy": "2.5.5",
+      "scikitLearn": "1.10.0"
+    }
+  },
+  "target": "First listed BARD caption event. 2PT/3PT regardless of make or miss, otherwise other.",
+  "interpretation": "Clip-level classification, not a pre-release forecast. The first listed event may already be visible during the prefix or differ from temporal event order. No event timestamps are used. The fixed crop can retain broadcast or team cues. Nominal FPS is used to sample the fixed window, with approximately constant frame cadence assumed.",
+  "conditionalOnFirstListedShot": false,
+  "planned": {
+    "train": {
+      "clips": 160,
+      "games": [
+        "bos-vs-was-0022401217",
+        "cle-vs-bkn-0022401224",
+        "dal-vs-gsw-0022401228",
+        "gsw-vs-bkn-0022400901",
+        "mia-vs-det-0022401221",
+        "min-vs-den-0022400952",
+        "min-vs-phx-0022400873",
+        "sac-vs-hou-0022400862",
+        "tor-vs-nyk-0022400397",
+        "uta-vs-tor-0022400905"
+      ],
+      "labelCounts": {
+        "2PT": 55,
+        "3PT": 38,
+        "other": 67
+      }
+    },
+    "validation": {
+      "clips": 64,
+      "games": [
+        "cle-vs-chi-0022400886",
+        "nyk-vs-mia-0022400869",
+        "phi-vs-min-0022400887",
+        "sas-vs-phi-0022400394"
+      ],
+      "labelCounts": {
+        "2PT": 22,
+        "3PT": 22,
+        "other": 20
+      }
+    },
+    "test": {
+      "clips": 64,
+      "games": [
+        "hou-vs-okc-0022400879",
+        "mil-vs-dal-0022400865",
+        "okc-vs-sas-0022400871",
+        "phi-vs-cha-0022401222"
+      ],
+      "labelCounts": {
+        "2PT": 21,
+        "3PT": 14,
+        "other": 29
+      }
+    }
+  },
+  "videos": [
+    {
+      "video": "tor-vs-nyk-0022400397/353.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "sha256": "b77f56b8d5c56a9734f45ab73e4a52bd2100e4d2ba6571adbd1039301b168161",
+      "bytes": 5310919,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/221.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "2233551450d1fae05d46081867ab08ff4e7bbe5b21ae5aaa68aaf2b469b7d1ad",
+      "bytes": 8327500,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/20.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "sha256": "1c30ccb3a61c5132705cb06ce0c7b24dda930b74d0ca5df96c9849dd2fc6ea96",
+      "bytes": 3715436,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/262.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "sha256": "2bd0e8ffb13596ae7f9593287dee0e91ead58e2b67d86082aa586c32c2137075",
+      "bytes": 3898584,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/285.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "54ee1992ef9b29cbd0e002c3ff084848e6c537268d851f6d83ffb2555e8c0e2f",
+      "bytes": 7198392,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/250.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "sha256": "09afb1a5a140d300392ab92103322b14891b730626af18ff71728eed9a4dbfc7",
+      "bytes": 6524451,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/31.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "6b1d711b1af9b692ec2319dbd54792d693b46a224c222e68379fd19a4cf8f806",
+      "bytes": 5690725,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/148.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "sha256": "04efd7923414d2815bf084bab2521c85b7f8c376f25239c46c858a44300f4b30",
+      "bytes": 4440209,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/382.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "sha256": "8f355df49f465b15b245dce16f13b72dec84e575563405e8fd1e62442f5bfb4b",
+      "bytes": 5815172,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/58.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "793287e4f13a3dba291466edc31101d5f662b11ab530d2344cb63f93c9f76ed0",
+      "bytes": 7853922,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/111.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "1dcd3fbc8c3905123c0a7ecd8895a7fafeee7412eaeb90949db0b4ea51bf9d5f",
+      "bytes": 7377116,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/300.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "9c07c80bcb20d805a0ceb560c5cbce404d04b014b27515a66060385e357f399f",
+      "bytes": 7496574,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/100.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "3e540ca2d1cff29c6d838db9f3a2903a37a09847c02a40c48dafcb0f0515ae1d",
+      "bytes": 7298502,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/151.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "97aa1afa675cdd6d77861e5d9659379a96d034fb092ccd54c8a6a058490048da",
+      "bytes": 6470287,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/131.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "4ee7e823ea1112ef7027c4bfc1dac393c1b3759907001e37c3725bff8743c11e",
+      "bytes": 7348972,
+      "cacheHit": false
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/238.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "768e8902d0b01dbcdf807c0a16e8fb0731dd7f1fd885b73ab1a75b607a437116",
+      "bytes": 4791346,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/294.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "28789f07f14431cb45ce3f1efdddc45ab7788fa2e93ef2cd0fbe39ebd703e596",
+      "bytes": 6127196,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/208.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "53b1405cfa66f6d1a56a3e3d75daf987e9925ba45dc0149692b1a7bdd0259480",
+      "bytes": 10566773,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/232.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "51873119ad996c12c06d8f0d55149e6a931b79dc9414acd0eb17084f2e718370",
+      "bytes": 9931680,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/356.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "sha256": "3582ba9fcadeba6750770a2c79f1614c0ee90887f392de93a87c9b2f9588c7d6",
+      "bytes": 8439395,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/40.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "sha256": "02ded450f453527791883dbadf2fa038edbcc58cc24c7d61d40951866da24b1f",
+      "bytes": 6863517,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/241.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "957ca509c315ba9b80bf769ce1ff819f1bb1ce0ec4193b39dbd7cca4931318fb",
+      "bytes": 10393304,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/194.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "a53d4129440d4a9583fb35c11b497e201ce559dc1030c0e3d5942a5c4e78250e",
+      "bytes": 11685805,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/199.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "fae4bdb8f3e9a64fa3969b0e5951ba5e4f32b4dd904be8edcbf9045baa65d225",
+      "bytes": 8761405,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/74.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "sha256": "37584b31e6950f6bf54b3839404cce82966d0eab271682d1a93c43fe06512c53",
+      "bytes": 10965171,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/196.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "sha256": "3102f29e5b7926352a529698a427c59aded5ba94f16afa95b6cb050be0a82018",
+      "bytes": 6144181,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/63.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "886c4e0cde1f47ca143177878fbe0cf9ce362993fc567e853a785a49ddeaa64b",
+      "bytes": 8771016,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/336.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "675e5c4ce39b9cf417ab01f91c1b17ce170ff14a5799cb02687f793acd7f446e",
+      "bytes": 8848842,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/2.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "5e69746de5808c59ba349213f521259ec2bc2edc0c20981523ce48f32f303175",
+      "bytes": 8966744,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/298.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "sha256": "e3b635e8da4063ffc14f75160fbf4e611c88f4fcd8c131c98d0ff6e5d5e6ec0b",
+      "bytes": 8730906,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/37.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "c6a1f53f9ef16202ff865773be7247d3c628162626049fc04b6276d5246fac88",
+      "bytes": 10721168,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-den-0022400952/41.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "sha256": "2ed8e96a07d341eb3ee47677227c817839d4ab47a26f3b06833e921cd70d295b",
+      "bytes": 8107665,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/323.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "5b1654329b71e0f52b472611553d143e5bcf60ff4bd0419ff65dfafa5ee7c56e",
+      "bytes": 7288826,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/397.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "sha256": "0bf4b10e33aaea825a511eb16087600c6db8e77f69ec8ab94976ae01f588824c",
+      "bytes": 5746779,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/288.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "670b73aaa9b5bdea877bb832847b8fafd4897cae9ad589bcc85e81fc7838321a",
+      "bytes": 8805210,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/405.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "1fb421512c988dc8d9e6ad4a352d55b3115424ddee0d09cab3c1dc359069b662",
+      "bytes": 9841563,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/368.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "8a1609fde4d9dc4d7793f42e727b7f470c8eb59ed0dc7c55e7a4f99ce80405c0",
+      "bytes": 10817778,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/59.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "c2c730153c664450fccea0f84756ab4deb39c498aee739bed87d994e10d04860",
+      "bytes": 7610012,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/119.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "03fb36877a42a05fdf6c84cf804889e040dadf51a6eca7ac99a1724295bbeb4a",
+      "bytes": 10503510,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/133.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "20b12f0151d422c1355bf236a769ecfe5f28c30f8075e40ba1ffa637730649a5",
+      "bytes": 6429430,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/339.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "a88e70e3ff55a20caafcffc830e89f877a4b7d3051e32be5d754905ed6a9cfd5",
+      "bytes": 4862304,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/178.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "sha256": "1dc0d2505cdca82a659f5fc9361d7f86b7e25841ebb1069d0b48dbbe2277a973",
+      "bytes": 3061792,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/72.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "b9597d70c327fff59c9101190005cadfa3895b6b51191a94383fcffffe4891b1",
+      "bytes": 6945931,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/384.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "sha256": "94df3e026fa220ce50121898a747ef44a183bcf91743892cd7f402b783ac6d9d",
+      "bytes": 3886130,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/177.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "sha256": "8405ffe0b306c38e0d860e55e470c3d10a68cde6c6b4813c484ba3d4444e64fb",
+      "bytes": 5190666,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/377.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "499963b8d6663aa46ff1386f429e1d8b6869c60eeae5cf0f3c37eddabcde3f79",
+      "bytes": 5510387,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/363.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "sha256": "5f991252a24a21cd1f48e3e016410b65a9b1bda0317d7fb8bee3dd3f6bed6d6a",
+      "bytes": 6269529,
+      "cacheHit": false
+    },
+    {
+      "video": "mia-vs-det-0022401221/395.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "6f0a6d45c9a48e327b4f556ab3fc78bd2bc37776adcdf4e0aeb196b2f152d395",
+      "bytes": 6982865,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/157.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "e2c07fc155af3c07119a6748b176dbcfc318d72ac6fb1862eb63b92dba172734",
+      "bytes": 8549131,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/317.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "70bb8b3291dab3d981d10d88a82e13daa7b87aecd08b033a9f53dc1caa1a5b7d",
+      "bytes": 5427036,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/377.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "eb2bd717c3981c63bae2bc8c008938bceaefcfa364b73e88fab4b49973d47ce1",
+      "bytes": 7485431,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/294.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "e79a4ac31027480cfab039f8508dc3af596e623c8962c7d57851aa0eb80b4b82",
+      "bytes": 5585800,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/371.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "7dc8f63a4027ed87429b870c47b56be28bc211aa3d08e189c50133a32c0e9380",
+      "bytes": 8297209,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/432.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "1839f46f2f73fd09ec8cca773abc66bf0c652bd5185fa6fffbaf237ee5638a26",
+      "bytes": 4828508,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/326.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "50ce36d09015ff491fcd048e10c98f16cbd9ffd92a5995c58c55aa8d313e4047",
+      "bytes": 7235092,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/463.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "9a4a2a688727c20cc38a41df77e994e8bba3730cd148340d5bd6baad5e20e867",
+      "bytes": 8504252,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/292.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "7c3e21d1a2807e5258f225e58db64d934a309837a4dca85dc45fe903601316b0",
+      "bytes": 9073935,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/21.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "db9bbfeb6100d9cddd0aa21e00798535dc7cc7d60d8dbe6e685f99760dc7c533",
+      "bytes": 4056662,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/119.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "40065c42280ddd8c02c8baa44e8899710d41b37209cf6e052ad68d1f87c2b36d",
+      "bytes": 5847882,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/143.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "eff046c487737a900a6cff71f5d4f4d4e68a1d8080caa213257ba992db304601",
+      "bytes": 9099539,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/354.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "7e5e0bdfd9d76b8c49ab4a8b2d46426a48de76e52cbcb2b303adf718735c7781",
+      "bytes": 8632042,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/392.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "447d7cfe6699ff7569e4d9b5a33f54adfdd4ce04cffea98be22afa35e15de248",
+      "bytes": 6390582,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/349.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "sha256": "d7b3c3d13986a71a8c3f9618bd7cfc34e4db93c4483e06306afacd3784408eaf",
+      "bytes": 8097826,
+      "cacheHit": false
+    },
+    {
+      "video": "uta-vs-tor-0022400905/228.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "0af04bae99b7f886e3d996d5e9084e9a95c631933311d48c921722fc170250e0",
+      "bytes": 7952292,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/58.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "sha256": "3863cee478b00eeac018997bf6bca1b292958e2750fd183de648985619234ad3",
+      "bytes": 9265288,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/356.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "405cb5e89803b8e21eefdfe416a0ad291e8f4ffb85166b77d494a93af43b6af6",
+      "bytes": 6171711,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/261.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "ff46936ccae797ac1dfd1039a2744fd23dcd4eb8682b5de0a699f420f9d42b95",
+      "bytes": 4428346,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/339.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "1fdc1b69debb719948e164da8f01eaab74017a0920ea77910e2373ea757aaba6",
+      "bytes": 7010582,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/100.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "sha256": "58f8151024c9c96c76a53b5ddc2838d1f6f87cb36e114d3c9258b2ebb332446f",
+      "bytes": 3864114,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/263.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "5ce3d71d7c64b28c6e08d89cc63c250c34d9064763f502f83920191ef61f1a6a",
+      "bytes": 7444167,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/221.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "443ba909678e70a5013e33cea36200323ef970f30488aafb54e4ab7160495c87",
+      "bytes": 7642951,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/125.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "6bca9af669773ad395e1f695d4514cba535aeaa13a7e06edc919fe2a8307825f",
+      "bytes": 7854207,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/71.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "sha256": "3876f970683f673c789fa2ac2690ef42d1d81b5bd0cba16d004410c386ac4a2a",
+      "bytes": 11088557,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/9.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "4771c25362697de7bd737e98b9017bfc5e585c44a6e274d15ceae905b9fb2bed",
+      "bytes": 5751246,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/219.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "b4b6f31b5c0c1c223ff0546c9a529af71b7223854e455853d919d1e0830518e8",
+      "bytes": 6389293,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/16.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "694ff2609ed34a710899a2c55036483a2ad44221caa1cf76b936c54656c673fd",
+      "bytes": 4675344,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/11.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "bfe12d6be3401a8975dd4f8a7ca0589c6a39cc84057d595d2c00f8f2e3e45afa",
+      "bytes": 7814301,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/134.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "87b110b0589fddd0083eccf1c90b7a44b710eefcbc9df6e71424c98015741f1c",
+      "bytes": 5892861,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/101.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "sha256": "55f04ef7046857a9ec6ae05568e02d7a913cd1d546203fb090a0c82283ea4489",
+      "bytes": 3606951,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/371.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "sha256": "b036de9964ca86a5df77d868f79a003630109e461b4cfd3f512df79022386186",
+      "bytes": 3785677,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/379.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "e0aa14269306d9595601bb49576b7332301163ccff2440f9112f545f5590c952",
+      "bytes": 8842686,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/87.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "b7626b12e2f0c3dc31f48a87bacb16f82b39aac974a60d166d0eb80ee59a3c0a",
+      "bytes": 8949390,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/189.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "c85e06ad3a575d98e7b1e66965c0eca1c6f487208a2d105489d83eb01f6bb3b8",
+      "bytes": 8665846,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/139.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "d47db5caec776f0e119730077a59e189144351e6ac34083e1e7fd15c255d3c61",
+      "bytes": 7983044,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/216.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "sha256": "2c5c4234b2f4ca0c0ee56b1a87850af9d3d303ea005148e82793278308efe9f4",
+      "bytes": 2926565,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/346.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "fc26e851dc760b4443a973b728ddcbe61df3a4b372a5216484429eb9651ce669",
+      "bytes": 6541896,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/259.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "sha256": "858f562d6e325186b4404606124e2036e122a74a115145cacd83e3e6c64df166",
+      "bytes": 4526614,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/327.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "sha256": "d3721851af75c28aa279d8faab74d7f476aefb4f32e91887d6f4944243ece57f",
+      "bytes": 5588124,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/146.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "a9fdbafb4f29fc82d1cdb8752646a3892f92b3f7046f09bd911b266bf354919d",
+      "bytes": 8094581,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/402.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "sha256": "a3fc1084e96c0c939590929bc6e5c2146933cffab7ecbf4b6dbd0476d79cc67b",
+      "bytes": 6796163,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/291.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "3832ca6da594a4932bf4695426bd279894cad4355f9924c3e70c61870b51ffc9",
+      "bytes": 7662000,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/29.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "sha256": "60e04ac6bc7121150b55f3d5a4ab3a704b00ab815804053d96609a8671020251",
+      "bytes": 4872239,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/360.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "c353f9ed6ca3bfb04b44edcd5d3be3be0df7de9cc290ba2bf1fe5958d55435b6",
+      "bytes": 10236198,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/243.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "9c6bcbb2cd5b318673a1833dfaeef7ff24d4b64247eab3dcbe6da36c395a81a6",
+      "bytes": 7678625,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/157.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "sha256": "d9f4f30d73d605f1d48eed38a743061b45ca0c9990031062e6d82f90cfb084b2",
+      "bytes": 9141704,
+      "cacheHit": false
+    },
+    {
+      "video": "min-vs-phx-0022400873/245.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "f668cf92b2cbf6a12608aaf15a565d580c0b44e96b025f780bbb59b5d0d1565f",
+      "bytes": 8853605,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/213.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "f7f72f54300ecca3e7498193fe4b381af27dd89452e731218125089c5fffda4c",
+      "bytes": 6980767,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/274.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "7796f05adeadefbb39209c9fb4c92b9d461f1dad381d2359919e4376864f0e42",
+      "bytes": 7431934,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/216.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "d80ee2e0a44d5216255c3587d2dbb9021223b44e700a7aa4f14c6c072f21828b",
+      "bytes": 8528090,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/297.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "88c2ecf060cd996d7611d3a50ee0f249c1af98b05b5e0fcabc4a0eb9beba76ae",
+      "bytes": 10748978,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/60.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "sha256": "9afb485d5086417f3bcea40dd38eb3c950944d5a66fb9dcf076b184e2afce401",
+      "bytes": 7733636,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/100.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "63e1b1368a428e3a2102ec490981421f844c86b96b57b89733eb898e5a360d85",
+      "bytes": 8300704,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/143.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "sha256": "8f2298a894264fa5405f967a12ca1e748d29b4386e658a608c2f07bf27e3b223",
+      "bytes": 8893522,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/202.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "f43ef6506e4ca374f4638f000c8a5188be3b22093633d12078518d1f24a82cd5",
+      "bytes": 7073970,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/97.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "72633e4494a4adff6ea60a9146f857f63a9e6815e79b6661187e1035cc0c6638",
+      "bytes": 7528900,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/134.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "sha256": "5f0e1c156225890da7dcd3e8de8c1f76d6eb32a78cc88a95e99e4cadbc9d1225",
+      "bytes": 9144544,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/58.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "sha256": "9624b679358206decb7eec1e045aaa5cd5b06939f2634c48aabc341a37a71dab",
+      "bytes": 6466440,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/364.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "51dd341274936533f6229698cae2ecc8f669c40bc25ce696f3bf3c5a4a0b2bc2",
+      "bytes": 8090339,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/124.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "91c15601db2604770326fbe43785a64ef2342ce6dea6dea3fb884ca5edbc3813",
+      "bytes": 7332759,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/46.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "ff5c35cef4232eaf944d3b61e487fd92076a28497579a31379e3f3bc461d9972",
+      "bytes": 9587464,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/75.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "31884f599e2435787c6e52f8093f9f78ee299501377705d2e00694778e2fdebe",
+      "bytes": 8345000,
+      "cacheHit": false
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/259.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "47c656fc5971da7af2d28b598d228e4c0a479191e1472ef1d3a0e49d0516ccd8",
+      "bytes": 9962030,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/268.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "ba43459db242b8ace7115a8d22ed29a44ba5e743f049a969097bfbcb3699501e",
+      "bytes": 13894230,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/219.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "8fd6ecaf61d979629307427d58d09a5c6811e3b5b3810fea42001c909f8ea91a",
+      "bytes": 7349860,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/322.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "sha256": "81c52b0aeafbb5a2989f259a5ad21cb2c96efeeae311b5e4e70c764668fad1fc",
+      "bytes": 7902076,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/282.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "2b036fad21d256c1aa38224577b33a63816dd1ccea80aae7e24c3edbcada6df3",
+      "bytes": 6500587,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/123.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "sha256": "1bcbbb618f13f6e9196625b06e513268e6ce1d8e1c1f96fa1ccbfbed56003ea7",
+      "bytes": 6932902,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/15.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "sha256": "940d297423149b6e99d225eeea502d6dbe8acffc6cbdc2cdda82d5b51dcd3980",
+      "bytes": 4965946,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/163.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "cc477db0216c63e4ed2fa84969ad1dfe28906636970e881d269581d43790a186",
+      "bytes": 7590846,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/278.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "b05682b9d8ec9b72d15ed4782a1cb16c9beaedca6f38c5de5e2ca2cbf9d75a5a",
+      "bytes": 5285888,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/177.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "sha256": "9e6336d554a9fa8f4598b0779424f76035394ff5713030e537e6082d6408bc82",
+      "bytes": 5826123,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/233.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "sha256": "f7bae47eba0d165c35049d9a89ee1f69f08a9e783829858402bcd58229e38406",
+      "bytes": 6667287,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/375.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "017353c9cbd207550eb91d832d6fe07b9e5781301c2668efb9638962cb7d3f51",
+      "bytes": 7829478,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/202.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "dd2aeee86203110f5ee70cc128ae7d11252137f2be806bfd0f6092218bf77318",
+      "bytes": 9660517,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/377.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "56e14399ddfee86ec9090702009e535797befa9233d8b3365f049fba6ac86c75",
+      "bytes": 8087889,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/424.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "sha256": "a6b6341315ddab7454179518196a06ce56535dcd36d35a2db38d486de50c49ca",
+      "bytes": 7667913,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/344.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "3b4169ec343e81886b92bb5f8141d161656fcab017e4d2d68ff8edd194871ea1",
+      "bytes": 7198596,
+      "cacheHit": false
+    },
+    {
+      "video": "bos-vs-was-0022401217/136.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "sha256": "654ffb138962897785feefccc6dfb72babe09eec2a2fc608491063f8c7e98a63",
+      "bytes": 1800052,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/110.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "7166be77bf00b4ad067ebb079f087b1020eb982b12bcfa024554d56cff615eff",
+      "bytes": 5379255,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/389.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "12709693248bee346fef257cf4d1c796648b7f78d7f2a3a0af7451670b02d602",
+      "bytes": 8741880,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/164.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "a4cc9e9063db0f6dabd1a4f740c98905e9c38879bbf2e401ed44ed03917adfe9",
+      "bytes": 7030029,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/43.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "b420142ba5bf74cb0c4489fea9e8e4d6f4477e560eac85224500bc2d52b407e0",
+      "bytes": 6644494,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/105.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "214d47cdd74f3b72eb92d763ece7caa3dda2be1eab3f2f289918a7f2258ced09",
+      "bytes": 7288900,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/30.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "0f8fdf5d7f0f852b3e943ae04427bd007737d4129742448582446a083ec7418b",
+      "bytes": 6197826,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/377.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "3002f5164aa50c08dac84d3d6cd4f6d5bcbdeffb82e58934fd5049a70012b3eb",
+      "bytes": 4860923,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/28.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "a593d19168a1b6827a67772ae7bff74c693fc6686e1c2e2699edeec2badef051",
+      "bytes": 6380183,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/283.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "89540201097613486f951d295de8cd75dc165418b705d6f49d9d8b7d8ba18f71",
+      "bytes": 6144513,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/108.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "839b38868b5372a42dfa7afcd8111f5c31dc61aaf7ca7cd77a03b702c6dbf9f7",
+      "bytes": 6264817,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/333.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "3423b7144c16287413ac337a55b63f3d54e07b7eaff6628fbd91d897b4fcd139",
+      "bytes": 7086262,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/380.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "30c77acf7b5b0096047fda41f3b36d4b82a68c7bd45dbae21d532025821d83cf",
+      "bytes": 6645042,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/354.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "e5419410a324ca644ae89b5e6b74a668b48b596fa0bf090e3e77dd094d907a14",
+      "bytes": 5211489,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/2.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "fb52e74f5fb878e0eebdc899725ae4d06178410869a08af0acaa178756a9302e",
+      "bytes": 7492476,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/174.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "ffaaac7faef13136fc8eab9507f5eb9afe244bf10146b8af7c1f64f49d7df6b9",
+      "bytes": 6202402,
+      "cacheHit": false
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/340.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "sha256": "73c5e1eb460d2668fa4a85e5045757de36633d1de9016525206bb1dd827a2c23",
+      "bytes": 6536067,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/312.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "2b21b26c7faf4ed8aac21d5b31f6542b9c3a4d1a6dbd7ef24d38c84576a18572",
+      "bytes": 7096445,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/253.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "7882e35ab717911de7464719570c5f9c29e9e54202cd95fe8a9cc5d618caf108",
+      "bytes": 3151784,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/335.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "445918d7b8ae31107de735c9f0b76ce3278bcc7437256907202610e3a2aa875f",
+      "bytes": 7965941,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/170.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "43cb57b21954d8225cf250a52f7ee2920a934cb4b49179e322bc3b82d5b29146",
+      "bytes": 7494821,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/341.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "b851e01b13e44802f25d217bb5ccce4f8dd46109a8d14b709f2cc5ff77dbcb3e",
+      "bytes": 7239021,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/186.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "baa9664a821540ac8649a0f516e4a4ab7e87b3adc522f6bf346312734045a77e",
+      "bytes": 8905337,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/99.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "3PT",
+      "sha256": "8e3c508f5b63709adb095f4e7237c2944738b1c1501c2b71f4e4346db2de6812",
+      "bytes": 9145441,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/57.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "99d3ea414033a2cac8fa5330053bb914f212b57d7afbaac62082f53ada377791",
+      "bytes": 11128311,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/400.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "05d3137120464c608737d7057ef69c4d08469037ec04dc30ce9ef2893b589de1",
+      "bytes": 10011632,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/144.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "c1e2dff6cbb4f30ca344a53e3aa633422a2154b9f10430168bc49586a1c4893e",
+      "bytes": 2326626,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/74.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "3c50539562078d9bd05376e0718237ccd298bc39d7c2b12db9b3fee7dba69579",
+      "bytes": 4411127,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/198.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "sha256": "68a8eebff90cf315f0b80dcbdfee39aa8ece029cfbbc7352ab6b27960f43d99b",
+      "bytes": 9856914,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/233.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "2d43cfdfe25aee1e0a253e48fe7f6dffe6885510a268f1e847f1b19713d928ac",
+      "bytes": 7469466,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/63.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "101568b6eaf540907fff1685394acef7fe66d8a01fcc0fb0913013ac52b61e19",
+      "bytes": 10217898,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/319.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "50161812ef0ffd3c010d7d986480296be837a9c436136e1afb006668c135d4fd",
+      "bytes": 10626696,
+      "cacheHit": false
+    },
+    {
+      "video": "sac-vs-hou-0022400862/230.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "sha256": "e1f363b8f785b6f483ede8273d038445df1f71fa618d4cb147ca2e6dee2ad3fe",
+      "bytes": 7916753,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/242.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "5446f196f9a0339659f4e4392c9d216358e7504253aedcbf8f4439db67a3c9b8",
+      "bytes": 9595939,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/282.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "sha256": "df7f7c5636c9d6d2902aaec6568ee1a5402f1f19b08be43ec5b9e428995eb035",
+      "bytes": 5830412,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/322.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "783185f9eac6f70f08ec1b84e78a87a8961295b81846b126c206b3a90f7d3810",
+      "bytes": 10051842,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/329.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "sha256": "bca7a0e365da17ef528f43e31594e4d08792a68bcbdce077b24b4f83bcfb275a",
+      "bytes": 9170708,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/289.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "sha256": "07231a1aba73e6607e6e8e2e6a7a2798d52b79e3ced7e8d6739d4d01f1bb5910",
+      "bytes": 3781143,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/375.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "4f043d4ae85840a7327a8beb4944c914ef5435bd1e1bb5cf87cd5c1d68d4a3e7",
+      "bytes": 7785106,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/142.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "5c107ef6a8eedf68293542e369c6e39e2329cbcdd01708e419067c238c2c2dc7",
+      "bytes": 10119083,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/197.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "sha256": "d2f5cef936aeffaf80259a0ca647fce57d7a2c2745df12a3123889df580b7974",
+      "bytes": 4913397,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/101.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "f6d108cb2cff1929206ca5375537bd88928a40de34b0d31bcb5354eb19bd64cb",
+      "bytes": 8917903,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/253.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "6ffe887c9cec7c3971a7ac0509f3276457f47692ef0cd247aa1485201a722264",
+      "bytes": 8750906,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/230.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "c93036dfe8feeb6ccd5423aadc1d3199b479b6ea6e095025bd2f9f244ed4c1ff",
+      "bytes": 7901814,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/264.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "061fc973d50f653467ab301b1366959cce01e37914e6a9569f148e1e97da5321",
+      "bytes": 7419788,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/15.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "50e4754e2517b96219d74387f5d57bd78fe976c7cd16d3def86d854e9ffc0a70",
+      "bytes": 7994568,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/303.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "64d325f61d7f55d9ab12004e411b05db1f24edc6c7f152be88973b1069353f80",
+      "bytes": 8439710,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/200.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "475e6a6dcc7c5e6360ca78ba475abdfd455741bbd9b54fa5368321bb58c9dff6",
+      "bytes": 7053715,
+      "cacheHit": false
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/36.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "5876e568db8b13b59d094dc80c5b8e1ef1e1630ca6fac3973df149f1ec236571",
+      "bytes": 6862953,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/178.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "c5a310a8ca5311747a5ed1af063a393dc45c494705fbfa8f9f6f9abcd0f50516",
+      "bytes": 6857009,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/140.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "e683bf5251a2095a75ce4bced2a4117b68ad5764ab9bead0d5f63d9137e3d06f",
+      "bytes": 8123501,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/169.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "6925bf04e99d7d84f906a60c319dfc9239f1815f327a1afd7779b5ea97459178",
+      "bytes": 5342400,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/7.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "fe46a63ae4ceedc1684216a7696d5eae1f68ba28775db7c35de96b6b2da048d8",
+      "bytes": 8702612,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/213.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "aced4942ffed42fcfd7ad78b97397dd99595f3801496ad8c9258d978d3a37ba4",
+      "bytes": 7532883,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/156.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "ff347bf8637a9f51fbc4dfabfdb0a25e19a3f4158e02b71654bbeb293b1e5d6a",
+      "bytes": 6196146,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/305.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "0504da7cf31c041a6f53af13f52f368aed81bbc1fb883b7d0f4a7eb2d6638bfe",
+      "bytes": 9356351,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/103.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "b3fd891e3a4551edd8d3f7b8bd2bede3f9a7ca66fecab363a921c9953959b04c",
+      "bytes": 7790014,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/340.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "other",
+      "sha256": "da39f60ac51f952a5d2bef762111dbae4e00b59bef71bc99ca06b604207b0c94",
+      "bytes": 4042074,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/37.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "c9e46fe4683f356e20ec1946361e49a3790febccaaa2d12824bf35299d5e417d",
+      "bytes": 6926482,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/367.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "466e2fa8936e0145aaf2dba3843cfbfcf9d00c0f2e7dfc24a4ca0de67a0497ab",
+      "bytes": 7135929,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/306.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "9c94acfb47f8e5fa28eaa3265414ac7bae3e96686d68a6d479b56267e4c7b357",
+      "bytes": 7703782,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/314.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "9c7376db67c27e2e5774db69f764f34aa999ddec0288dde0e3da6ec25999514f",
+      "bytes": 7395163,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/75.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "other",
+      "sha256": "02906e67e4d0d9678b0969d89070dcb086615f564f3cce5eda6dbbc60e3b2828",
+      "bytes": 5088687,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/194.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "other",
+      "sha256": "dd6d4cf1b93c31b3f77ed07fd7f8006a9a195cad00c203c7802556daed44a45c",
+      "bytes": 5680590,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-min-0022400887/239.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "200de5b66bc4529fbd302da0f72bfdda495d639c2942ac0776b53a01350df605",
+      "bytes": 7761493,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/349.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "sha256": "3acf74397b0bc5c57ea163d34681bee414efd06786d600d09f66183ba9ba3a58",
+      "bytes": 6507854,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/252.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "sha256": "adb7d762d2a077783fc188bcb2ee7043f39ffe76b2391a7d48b43b887290c4bc",
+      "bytes": 5988907,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/337.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "e6236da81a10075a09745a815f1af3d3ec405fab06f2e789375cdd2f30229f41",
+      "bytes": 8800590,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/290.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "sha256": "b6cb9d318b675806353eb47a0d18f6858a653650e5244680521a0ada2c5cef9c",
+      "bytes": 7432627,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/388.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "sha256": "a9c0e50025e5cd5723e2f9d9589a651e50e12565b011c5ef68d83393b93bb5c4",
+      "bytes": 7368306,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/113.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "e4c404914294fc7cec2a5c328126d4cee8fbd6043a7b27fef01bb11ddbbe107d",
+      "bytes": 8765738,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/418.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "e24adb6cbc05b5bb1535af4a73f674f4c88b3d06f73b669f57155071dc24bfda",
+      "bytes": 8832392,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/303.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "sha256": "50866b2773f89537366864713dc45cae13eee2d47ef203095db10e064e1b39cd",
+      "bytes": 5830714,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/107.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "b38e7ebf40d8e73ff0c0ab391bacb969f35dd110ebddbf67a7e7b2e85c79f1f7",
+      "bytes": 7897072,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/328.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "525071594187df4e15815882a06d22570fcb35c61a3aea1568a5e7180b0ab5ce",
+      "bytes": 10411161,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/138.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "1412bef2c06284255163addf812cc2deef469c59978b0f884f49c42c35c10ce5",
+      "bytes": 7527226,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/161.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "668172c35d41ea270923d66c20f6d99114ecd59b1237d31aa45fd3feea75edb5",
+      "bytes": 7273642,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/21.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "4f64fab11b0c7ae38fcb7c14b03ca0b455006d76f1e6f719ddf3d1a1b333f39f",
+      "bytes": 7119245,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/5.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "5ca9607f7006762a304dc782b9d8493dca664755b546d562ce41f38a8d147cd3",
+      "bytes": 7411842,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/188.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "8259849f4cbc9fc4f3c555613d21d028496332abe4a36aa95e218ed4e17ef447",
+      "bytes": 7933457,
+      "cacheHit": false
+    },
+    {
+      "video": "cle-vs-chi-0022400886/75.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "af5531a2cbb4d17d924f7ce817675b59564d3ea4b1a05d8e7a0d83da66c482bf",
+      "bytes": 8207836,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/203.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "d0cbe8809a0dd2e66ba234a3ebaefd1d561fd2970cc3717be2634e35513a3806",
+      "bytes": 5145577,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/321.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "ab03269a9564205459df74bc9c777073304244cc7555a2d64b234ec4ddc5bb79",
+      "bytes": 3384527,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/358.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "e61e1a2320bd7276d196f4a626467ad9346b6198576bcd789afebb2ad11457a0",
+      "bytes": 6888721,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/113.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "d076517eec3675954200e127b6795b43400785253692f1b6e18bcf07673c977a",
+      "bytes": 5421923,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/54.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "b65b1972530daf406c1daeee9d039d75459b48a247b4820e7fb8f11a2bc065c0",
+      "bytes": 5378771,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/190.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "7e426b09c65fb617438ab9f918c1a840de17a2e16ea0f84c01f90b3908aebe80",
+      "bytes": 7457141,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/142.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "72b98fc7ccefed3fc71ebd017b50cc949cb9371fb7a06374c7c4c93056c9b98e",
+      "bytes": 5158277,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/379.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "82a68b34339026a233d6a59de65b1dc8995495c03f9027e16040c677365cfc02",
+      "bytes": 6958781,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/137.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "71a3c5cf2ea343f31966a70c65de501fff9bcef17b35dd3bf053e548c217b430",
+      "bytes": 7455008,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/37.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "214d9bb730d2b1904ef285c9c3b11650db85b55338e41b3865de1aaa15c96093",
+      "bytes": 6908121,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/355.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "fcf3994994efdde7f322772ee4f2d5cabc35d1f7538fdaa808e95f54d67a5196",
+      "bytes": 7147389,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/238.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "f2d442fca5a5f57b1bc33e3133e4b44ce0726fdd668c6ab9b1f1afe5bfba59cc",
+      "bytes": 6422384,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/140.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "sha256": "9d6b894538080e369887cac6f646466568494602d0ad087627b76d7bbe518eca",
+      "bytes": 4794270,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/26.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "7c5e45fccc8fc5614895c0c916af1dd9d80f904bb22bae5fc7be26f07b171739",
+      "bytes": 9365826,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/126.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "sha256": "90f84c8e15de36df9856c0a1fad786c4f5e888624199ba738da2f0c4a5e72514",
+      "bytes": 6050404,
+      "cacheHit": false
+    },
+    {
+      "video": "sas-vs-phi-0022400394/269.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "sha256": "1ff881c5620cc6d7e13e6b7dd35ce733bf7ff19395fdc386bb885a26fc0f69cd",
+      "bytes": 8594268,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/384.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "sha256": "4d83be6c264ac02d5d2a6313f6fd20cf706cc19d98c11e3704d5b7d447dbd9d8",
+      "bytes": 6330942,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/117.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "1c86db3f5d6e37a1f6f0d071ab266855abefeb4d5e7ccd493102c07f00e55e2d",
+      "bytes": 8448116,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/153.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "sha256": "a2781e12bd009eadf52de51a95e44663e0a16cff5c26358c374154a3595eba1d",
+      "bytes": 8592143,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/356.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "sha256": "9cb8b721b7ca04472bbbb05e4074f0c73d68a42f4bef404396e370c7f3e14cb0",
+      "bytes": 8146003,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/412.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "6f3cc213301730a2080ba0a750ffc9c0d1b91a844a2de7004c40120f12037e5c",
+      "bytes": 5857423,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/396.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "5b6bacebacfade2ec106ad20c0067423c7d7132973d6d5e44e13db60ec648d84",
+      "bytes": 7334477,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/326.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "be1f4e1343b4067a373abc11db4e9d642065fa909e70dd9ff1b3a255419fe26b",
+      "bytes": 8355800,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/305.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "b945fd2592e92965b20a700d3936234bbcf8650b729341397dc90c251e5a0ec7",
+      "bytes": 7870554,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/354.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "sha256": "4c9851f3ab892c40086a98a2cf2dc2536fa222099eca218ca586dede8498a366",
+      "bytes": 8135597,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/53.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "sha256": "63b11935803081e4a59c7fc9827eaf4cf006be5e2ef06debec1182303c6ee8b6",
+      "bytes": 6224259,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/152.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "707e6b19c8c95fd8b07c97e35ced04398de27d34329e716308c2ea4e12b2321a",
+      "bytes": 8280114,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/312.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "1a28636713d55bbf9b9ced355d33dce83c49c5356d7e3c513602cfbba0d2cf81",
+      "bytes": 8980725,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/390.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "4699880d53a6d9ee1c185c02a9df9d4a2650f7d3fd206ac29045630617d00f67",
+      "bytes": 7130162,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/253.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "e7a94cfdd2003069e0a2bb7f26f4c808c1db3714cefbfc1d0c1665df0855b618",
+      "bytes": 6633266,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/292.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "d94e3106b574e1ec609b6c22a88b0c2bb639765965b39a81c74ebc64f042ff47",
+      "bytes": 8543140,
+      "cacheHit": false
+    },
+    {
+      "video": "hou-vs-okc-0022400879/220.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "87337000290eb2085dac29dc0a2939e9bf731311a89ad7a29e4eccb8f49e7d9b",
+      "bytes": 8268810,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/402.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "a67c9fa41da42d7f79f3ddb1018501369fb1626d7700acdff805f365044d368e",
+      "bytes": 7960827,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/387.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "2136521f5b5a98e45d3e506cda35c9795780ddebe93ec174a83b19a6a6212176",
+      "bytes": 6162451,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/69.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "eeb50959dcbb30345a769b1337e906413a536097d14d84a2c4ddc8718fb9b2f9",
+      "bytes": 6291793,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/125.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "37d7881334ade604d9b565e9665e2a5d283af869f70242c069cbe798f6bf5f53",
+      "bytes": 6745030,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/131.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "bb493bb1b57974d33c1614a3f95871c09d75454527130cf38ffd53eefbffe3b4",
+      "bytes": 5453802,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/50.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "94c3dc0871d5db0aa46916ed8b7d9bd4b9b3ae0c7f638fe862d1842db1d4b642",
+      "bytes": 9689898,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/111.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "b192505e5303a09fe6061dfc857ba2b271f35535a49715cc93dbc4d965f5ae28",
+      "bytes": 4909450,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/237.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "17e3babc4b8b5bcdc91a2cabd569afe21d2d272ad01d575f8b331cfdbb01e462",
+      "bytes": 6824863,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/191.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "8dcba459084fb4aa74d1c00ff7f1943ab327660eb0d35fb43185967bf7123149",
+      "bytes": 9139941,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/405.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "ca2803e84289a28ca0c6992837e71626ba2492a1d0ff46db3530482b46eabcd1",
+      "bytes": 7073243,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/344.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "2c414dc1d68bdbbeeb2f4c4b098eb04d1ed1b80320281267ec56d448cc62d8ba",
+      "bytes": 9199484,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/349.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "1b7188384b1f6e5aef28f26d46e789a2be66da5163ce66d97c400452d945284f",
+      "bytes": 6226665,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/157.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "21b7c33a357e1fb631b02d3f7fa4e9179de98f5781b15bbb22f9db7c6ddfb55a",
+      "bytes": 6652293,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/39.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "f928b5e1594150c5bc863d3cbb8808d0f6b2fc007dbc56a9fd922af052fcb34f",
+      "bytes": 5830932,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/333.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "af9fd8973f4383a5b53daf8fabf7073ae9901fa951b5edee83e75f556d2498e7",
+      "bytes": 9243158,
+      "cacheHit": false
+    },
+    {
+      "video": "phi-vs-cha-0022401222/169.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "sha256": "4995c44688de968340f30c936e2049575fc499e5cea370221e7803f3ebec41f5",
+      "bytes": 6319373,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/262.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "d55fef6fe43a650181dfae66916def62bdac230059c97aa461750e0ed98f2971",
+      "bytes": 5635708,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/391.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "011b53b1c909682cd2b86c0620ccfd83e1ad014811ba5a03ddbb97547da9a50a",
+      "bytes": 8136128,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/312.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "f5c16729f88c1fc4b0aad18719f09f322a1eb6c0414f13f958bf5c3dd9ce46ce",
+      "bytes": 6169734,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/379.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "fc00b0abe4ca1fe31dd7a24c2441f3d8ead2cab5d9f7b50d05ee9497463f0a5f",
+      "bytes": 5450095,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/207.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "0dce568bbd38355be5d374d016b69cd1a997bbc4c5e6858c4977aa21a406c3ed",
+      "bytes": 8180917,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/23.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "6e48cce501e185a2f99de7e212b7439d272d88d55633211277d739f44ba846a7",
+      "bytes": 6229829,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/311.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "c9537ff5e41b7f16300e0426cc151c7d55097698fc25caef176a87b90766a9e4",
+      "bytes": 7291396,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/121.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "6269e26a5dd694e6f564c83a0e137f9ef5589e5717900aebfea6746e0f051c6e",
+      "bytes": 10226163,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/86.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "e607797c556cf67ba438d1ef6d62eb97bb1da235486299b33beba9bb563e6d4f",
+      "bytes": 7687981,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/171.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "044418e7c9fe02cae582dd5d82c91fb811dbff8c3c667f64b4cafce59704492b",
+      "bytes": 6685399,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/152.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "e24e1b5ab045e01c283d008f8474e1f64e93ea9d15ffafa6f56b9364c3a3ffca",
+      "bytes": 9194844,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/269.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "20d97ddf7965fb28ea1ced749908e09b7251cab9753087e23089336aaf3cb269",
+      "bytes": 7610663,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/195.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "229a0e086460539d33e097cd2f4852b70e775f462b6815cb7508e35d8ad6d1c7",
+      "bytes": 9568497,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/254.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "a242dda919a348b665484be5070db2fc13307d36dcf8ea8acbeb9a9e23d18017",
+      "bytes": 9186776,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/179.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "71018f20cd18563f21fa6f9367befd84980667de6418ea83463dee5657a490b8",
+      "bytes": 6623743,
+      "cacheHit": false
+    },
+    {
+      "video": "mil-vs-dal-0022400865/372.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "sha256": "3930da540a6f7239af570edeccd3d2c10a56cf7b57f9037853913a422999fba8",
+      "bytes": 7626246,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/108.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "4749b28417753e88895ea2a161b64011fe4d01593a6b7c3c117b38d2e58297c3",
+      "bytes": 8389362,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/236.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "sha256": "056956ea380553a4315a2320281389147593c2db34922b89ec613418e14e85a7",
+      "bytes": 6668438,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/159.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "sha256": "7933e739b01a74bce6afea91d277e8760484a79c51ab025d8635be29c446dd2b",
+      "bytes": 5921955,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/189.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "c38a3f73c9b7cd2f610a66a4731843ceaf686db1cca583d72f1ce879ad9da531",
+      "bytes": 5659313,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/50.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "sha256": "e8ade0d87437e166edd9f7f895c5718aa4791b71eed57494fa71addef03391ef",
+      "bytes": 4087030,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/341.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "bda4f46f8c012fef721f9dbdcee771cb59a0f288ab9fcadca490655106f2e21b",
+      "bytes": 6603685,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/160.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "sha256": "8d9964fe4442d276fd301baa1a9984e06e8776183d391abe1de58d3d876a6fe1",
+      "bytes": 5536471,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/42.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "ddc3fd4581041902e881355d0ff10f6b7bffde9338840beb5e1673846577a518",
+      "bytes": 7268294,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/333.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "ec3c0fa63f99a74a0944db8c256534be76745a4c84ea64fb629f6f2ea9e15b0a",
+      "bytes": 8361491,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/168.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "7979b2e74d900a31c48d9a6cb33d035186ddc529a3040482cdb47e4457abfced",
+      "bytes": 6253729,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/138.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "sha256": "1122b61efb1786480c7cd869bdf47d59490a7e6101df1eb800c71e570ddca3ab",
+      "bytes": 8005661,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/273.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "20f6a97c3c788b17ae296f0a9dcccf94067e167bb347313972b168f9c9a39f99",
+      "bytes": 6704085,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/208.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "sha256": "7c6864509664bb67a0acbb96e51c2d67bbc69f1647cac646a380c8b0179793bd",
+      "bytes": 7397352,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/276.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "sha256": "2501aa397d15d48731002e9b0ab0a4cb1e607594c2154389dfc3a740ac6da2ba",
+      "bytes": 5719655,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/133.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "sha256": "95679faa896382a255373c722c3db2cc215930a67b1137d1eddb39aff31ce543",
+      "bytes": 5519526,
+      "cacheHit": false
+    },
+    {
+      "video": "okc-vs-sas-0022400871/328.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "sha256": "5d95301d1b4d3bfcfdf4e4efff653a42d9a1535396214bdaa0fba0bb22653700",
+      "bytes": 7857992,
+      "cacheHit": false
+    }
+  ],
+  "failures": [],
+  "pcaComponents": 32,
+  "validationSelectedC": 1.0,
+  "trainingMajority": "other",
+  "splits": {
+    "train": {
+      "clips": 160,
+      "games": [
+        "bos-vs-was-0022401217",
+        "cle-vs-bkn-0022401224",
+        "dal-vs-gsw-0022401228",
+        "gsw-vs-bkn-0022400901",
+        "mia-vs-det-0022401221",
+        "min-vs-den-0022400952",
+        "min-vs-phx-0022400873",
+        "sac-vs-hou-0022400862",
+        "tor-vs-nyk-0022400397",
+        "uta-vs-tor-0022400905"
+      ],
+      "labelCounts": {
+        "2PT": 55,
+        "3PT": 38,
+        "other": 67
+      },
+      "model": {
+        "accuracy": 0.70625,
+        "macroF1": 0.6973193473193473,
+        "balancedAccuracy": 0.7010688185864934,
+        "labelOrder": [
+          "2PT",
+          "3PT",
+          "other"
+        ],
+        "confusion": [
+          [
+            37,
+            8,
+            10
+          ],
+          [
+            9,
+            26,
+            3
+          ],
+          [
+            9,
+            8,
+            50
+          ]
+        ],
+        "perLabel": {
+          "2PT": {
+            "precision": 0.6727272727272727,
+            "recall": 0.6727272727272727,
+            "f1": 0.6727272727272727,
+            "support": 55
+          },
+          "3PT": {
+            "precision": 0.6190476190476191,
+            "recall": 0.6842105263157895,
+            "f1": 0.65,
+            "support": 38
+          },
+          "other": {
+            "precision": 0.7936507936507936,
+            "recall": 0.746268656716418,
+            "f1": 0.7692307692307693,
+            "support": 67
+          }
+        }
+      },
+      "majorityBaseline": {
+        "accuracy": 0.41875,
+        "macroF1": 0.19676945668135096,
+        "balancedAccuracy": 0.3333333333333333,
+        "labelOrder": [
+          "2PT",
+          "3PT",
+          "other"
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            55
+          ],
+          [
+            0,
+            0,
+            38
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ],
+        "perLabel": {
+          "2PT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 55
+          },
+          "3PT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 38
+          },
+          "other": {
+            "precision": 0.41875,
+            "recall": 1.0,
+            "f1": 0.5903083700440529,
+            "support": 67
+          }
+        }
+      }
+    },
+    "validation": {
+      "clips": 64,
+      "games": [
+        "cle-vs-chi-0022400886",
+        "nyk-vs-mia-0022400869",
+        "phi-vs-min-0022400887",
+        "sas-vs-phi-0022400394"
+      ],
+      "labelCounts": {
+        "2PT": 22,
+        "3PT": 22,
+        "other": 20
+      },
+      "model": {
+        "accuracy": 0.484375,
+        "macroF1": 0.4903508771929825,
+        "balancedAccuracy": 0.48939393939393944,
+        "labelOrder": [
+          "2PT",
+          "3PT",
+          "other"
+        ],
+        "confusion": [
+          [
+            10,
+            7,
+            5
+          ],
+          [
+            12,
+            8,
+            2
+          ],
+          [
+            6,
+            1,
+            13
+          ]
+        ],
+        "perLabel": {
+          "2PT": {
+            "precision": 0.35714285714285715,
+            "recall": 0.45454545454545453,
+            "f1": 0.4,
+            "support": 22
+          },
+          "3PT": {
+            "precision": 0.5,
+            "recall": 0.36363636363636365,
+            "f1": 0.42105263157894735,
+            "support": 22
+          },
+          "other": {
+            "precision": 0.65,
+            "recall": 0.65,
+            "f1": 0.65,
+            "support": 20
+          }
+        }
+      },
+      "majorityBaseline": {
+        "accuracy": 0.3125,
+        "macroF1": 0.15873015873015872,
+        "balancedAccuracy": 0.3333333333333333,
+        "labelOrder": [
+          "2PT",
+          "3PT",
+          "other"
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "perLabel": {
+          "2PT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22
+          },
+          "3PT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22
+          },
+          "other": {
+            "precision": 0.3125,
+            "recall": 1.0,
+            "f1": 0.47619047619047616,
+            "support": 20
+          }
+        }
+      }
+    },
+    "test": {
+      "clips": 64,
+      "games": [
+        "hou-vs-okc-0022400879",
+        "mil-vs-dal-0022400865",
+        "okc-vs-sas-0022400871",
+        "phi-vs-cha-0022401222"
+      ],
+      "labelCounts": {
+        "2PT": 21,
+        "3PT": 14,
+        "other": 29
+      },
+      "model": {
+        "accuracy": 0.40625,
+        "macroF1": 0.3890557223890558,
+        "balancedAccuracy": 0.39901477832512317,
+        "labelOrder": [
+          "2PT",
+          "3PT",
+          "other"
+        ],
+        "confusion": [
+          [
+            6,
+            9,
+            6
+          ],
+          [
+            3,
+            6,
+            5
+          ],
+          [
+            7,
+            8,
+            14
+          ]
+        ],
+        "perLabel": {
+          "2PT": {
+            "precision": 0.375,
+            "recall": 0.2857142857142857,
+            "f1": 0.32432432432432434,
+            "support": 21
+          },
+          "3PT": {
+            "precision": 0.2608695652173913,
+            "recall": 0.42857142857142855,
+            "f1": 0.32432432432432434,
+            "support": 14
+          },
+          "other": {
+            "precision": 0.56,
+            "recall": 0.4827586206896552,
+            "f1": 0.5185185185185185,
+            "support": 29
+          }
+        }
+      },
+      "majorityBaseline": {
+        "accuracy": 0.453125,
+        "macroF1": 0.2078853046594982,
+        "balancedAccuracy": 0.3333333333333333,
+        "labelOrder": [
+          "2PT",
+          "3PT",
+          "other"
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            21
+          ],
+          [
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            29
+          ]
+        ],
+        "perLabel": {
+          "2PT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 21
+          },
+          "3PT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 14
+          },
+          "other": {
+            "precision": 0.453125,
+            "recall": 1.0,
+            "f1": 0.6236559139784946,
+            "support": 29
+          }
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "video": "tor-vs-nyk-0022400397/353.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.028572941198945045,
+        "3PT": 0.03289097547531128,
+        "other": 0.9385360479354858
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/221.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.27976086735725403,
+        "3PT": 0.36601847410202026,
+        "other": 0.3542206585407257
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/20.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 2.5892117605508247e-07,
+        "3PT": 0.00952316727489233,
+        "other": 0.9904766082763672
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/262.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.04314349591732025,
+        "3PT": 0.052737023681402206,
+        "other": 0.9041194915771484
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/285.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9956913590431213,
+        "3PT": 0.0030465233139693737,
+        "other": 0.00126205338165164
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/250.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.2583061754703522,
+        "3PT": 0.6343603134155273,
+        "other": 0.10733356326818466
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/31.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8712765574455261,
+        "3PT": 0.12397067993879318,
+        "other": 0.0047527276910841465
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/148.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.14487002789974213,
+        "3PT": 0.02617255039513111,
+        "other": 0.8289574384689331
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/382.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.0032537111546844244,
+        "3PT": 0.05258048325777054,
+        "other": 0.9441657662391663
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/58.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.26476603746414185,
+        "3PT": 0.6229041218757629,
+        "other": 0.11232990771532059
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/111.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.4328177273273468,
+        "3PT": 0.08836643397808075,
+        "other": 0.4788159430027008
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/300.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.15682165324687958,
+        "3PT": 0.46219396591186523,
+        "other": 0.3809843063354492
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/100.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9956672191619873,
+        "3PT": 0.0008088431786745787,
+        "other": 0.00352383847348392
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/151.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.18248477578163147,
+        "3PT": 0.3321670889854431,
+        "other": 0.485348105430603
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/131.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9677987694740295,
+        "3PT": 0.01786387525498867,
+        "other": 0.014337355270981789
+      }
+    },
+    {
+      "video": "tor-vs-nyk-0022400397/238.mp4",
+      "game": "tor-vs-nyk-0022400397",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.20654059946537018,
+        "3PT": 0.5793208479881287,
+        "other": 0.21413849294185638
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/294.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9999997615814209,
+        "3PT": 1.6592723284247768e-07,
+        "other": 1.6064024066508864e-07
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/208.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.15953323245048523,
+        "3PT": 0.38270291686058044,
+        "other": 0.4577638804912567
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/232.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5325604677200317,
+        "3PT": 0.10271381586790085,
+        "other": 0.3647257089614868
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/356.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.3011445701122284,
+        "3PT": 0.21625153720378876,
+        "other": 0.48260393738746643
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/40.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.02177451178431511,
+        "3PT": 0.16011996567249298,
+        "other": 0.8181055188179016
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/241.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5780763030052185,
+        "3PT": 0.3415694534778595,
+        "other": 0.08035426586866379
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/194.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.21224090456962585,
+        "3PT": 0.5301421880722046,
+        "other": 0.25761693716049194
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/199.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8666834235191345,
+        "3PT": 0.1229763776063919,
+        "other": 0.01034023892134428
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/74.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.10383272916078568,
+        "3PT": 0.13727541267871857,
+        "other": 0.7588918805122375
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/196.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.14920829236507416,
+        "3PT": 0.07785908877849579,
+        "other": 0.7729325890541077
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/63.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.08245043456554413,
+        "3PT": 0.9116613268852234,
+        "other": 0.0058882106095552444
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/336.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6924228668212891,
+        "3PT": 0.27775585651397705,
+        "other": 0.029821272939443588
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/2.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9166162610054016,
+        "3PT": 0.05511581897735596,
+        "other": 0.028267964720726013
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/298.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.242345929145813,
+        "3PT": 0.13350509107112885,
+        "other": 0.624148964881897
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/37.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8216220736503601,
+        "3PT": 0.10518556833267212,
+        "other": 0.0731922835111618
+      }
+    },
+    {
+      "video": "min-vs-den-0022400952/41.mp4",
+      "game": "min-vs-den-0022400952",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.47478023171424866,
+        "3PT": 0.3451303243637085,
+        "other": 0.18008936941623688
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/323.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8024037480354309,
+        "3PT": 0.19318129122257233,
+        "other": 0.0044149779714643955
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/397.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7493149638175964,
+        "3PT": 0.23215033113956451,
+        "other": 0.018534710630774498
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/288.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1944836676120758,
+        "3PT": 0.7609748244285583,
+        "other": 0.04454157128930092
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/405.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.03601036220788956,
+        "3PT": 0.9639161825180054,
+        "other": 7.339580042753369e-05
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/368.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.508449912071228,
+        "3PT": 0.3884280025959015,
+        "other": 0.10312207043170929
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/59.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6263130903244019,
+        "3PT": 0.3090546727180481,
+        "other": 0.06463230401277542
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/119.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5836297869682312,
+        "3PT": 0.2395927608013153,
+        "other": 0.17677748203277588
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/133.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6284887790679932,
+        "3PT": 0.29373395442962646,
+        "other": 0.07777726650238037
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/339.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.15127554535865784,
+        "3PT": 0.848719596862793,
+        "other": 4.8073375182866585e-06
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/178.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.07474321871995926,
+        "3PT": 0.007744829636067152,
+        "other": 0.9175119400024414
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/72.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4751267433166504,
+        "3PT": 0.3501364290714264,
+        "other": 0.17473679780960083
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/384.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.23567591607570648,
+        "3PT": 0.23386071622371674,
+        "other": 0.5304633378982544
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/177.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4529188573360443,
+        "3PT": 0.21851861476898193,
+        "other": 0.32856252789497375
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/377.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.4519065320491791,
+        "3PT": 0.5414638519287109,
+        "other": 0.006629583891481161
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/363.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.00020531607151497155,
+        "3PT": 0.4550010859966278,
+        "other": 0.5447936058044434
+      }
+    },
+    {
+      "video": "mia-vs-det-0022401221/395.mp4",
+      "game": "mia-vs-det-0022401221",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8224945664405823,
+        "3PT": 0.17736782133579254,
+        "other": 0.0001377006556140259
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/157.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9999773502349854,
+        "3PT": 2.2708685719408095e-05,
+        "other": 1.883909001021422e-11
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/317.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.10433074831962585,
+        "3PT": 0.24130220711231232,
+        "other": 0.6543669700622559
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/377.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.015044834464788437,
+        "3PT": 0.13130728900432587,
+        "other": 0.8536478877067566
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/294.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5842358469963074,
+        "3PT": 0.13865438103675842,
+        "other": 0.2771097719669342
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/371.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.04413053020834923,
+        "3PT": 0.3485553562641144,
+        "other": 0.6073141694068909
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/432.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.16966445744037628,
+        "3PT": 0.00994907133281231,
+        "other": 0.820386528968811
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/326.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.0070381080731749535,
+        "3PT": 0.0003054364351555705,
+        "other": 0.992656409740448
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/463.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4656424820423126,
+        "3PT": 0.45863106846809387,
+        "other": 0.0757264792919159
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/292.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.0037338242400437593,
+        "3PT": 0.01969596929848194,
+        "other": 0.976570188999176
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/21.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.03465089201927185,
+        "3PT": 0.09608513861894608,
+        "other": 0.8692640066146851
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/119.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.025644218549132347,
+        "3PT": 0.3792797923088074,
+        "other": 0.5950760245323181
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/143.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.0606173500418663,
+        "3PT": 0.48080629110336304,
+        "other": 0.4585764408111572
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/354.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.032708246260881424,
+        "3PT": 0.13363268971443176,
+        "other": 0.8336589932441711
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/392.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.010431990958750248,
+        "3PT": 0.03087824210524559,
+        "other": 0.9586897492408752
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/349.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.03910941630601883,
+        "3PT": 0.06841884553432465,
+        "other": 0.8924717307090759
+      }
+    },
+    {
+      "video": "uta-vs-tor-0022400905/228.mp4",
+      "game": "uta-vs-tor-0022400905",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.12931470572948456,
+        "3PT": 0.44827282428741455,
+        "other": 0.4224124550819397
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/58.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.20582103729248047,
+        "3PT": 0.350113183259964,
+        "other": 0.44406577944755554
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/356.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4499231278896332,
+        "3PT": 0.3649798035621643,
+        "other": 0.18509706854820251
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/261.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7970564365386963,
+        "3PT": 0.02802281454205513,
+        "other": 0.1749207079410553
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/339.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5240648984909058,
+        "3PT": 0.3305016756057739,
+        "other": 0.1454334259033203
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/100.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.0006306733121164143,
+        "3PT": 0.017978182062506676,
+        "other": 0.981391191482544
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/263.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.3197580575942993,
+        "3PT": 0.5293842554092407,
+        "other": 0.15085771679878235
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/221.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.525543212890625,
+        "3PT": 0.4699779450893402,
+        "other": 0.004478824324905872
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/125.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.30155906081199646,
+        "3PT": 0.5612391829490662,
+        "other": 0.13720174133777618
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/71.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.014185011386871338,
+        "3PT": 0.7542257905006409,
+        "other": 0.231589213013649
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/9.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.2638862133026123,
+        "3PT": 0.3241555392742157,
+        "other": 0.411958247423172
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/219.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.026697978377342224,
+        "3PT": 0.763745903968811,
+        "other": 0.20955610275268555
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/16.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.0535290390253067,
+        "3PT": 0.8176441788673401,
+        "other": 0.12882684171199799
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/11.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.2848213315010071,
+        "3PT": 0.5460278987884521,
+        "other": 0.16915076971054077
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/134.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5699051022529602,
+        "3PT": 0.3479923605918884,
+        "other": 0.08210259675979614
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/101.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.11812391132116318,
+        "3PT": 0.13444089889526367,
+        "other": 0.7474351525306702
+      }
+    },
+    {
+      "video": "cle-vs-bkn-0022401224/371.mp4",
+      "game": "cle-vs-bkn-0022401224",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.021430620923638344,
+        "3PT": 0.3578508496284485,
+        "other": 0.6207185387611389
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/379.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.04811693727970123,
+        "3PT": 0.30200082063674927,
+        "other": 0.6498821973800659
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/87.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8447144031524658,
+        "3PT": 0.08338272571563721,
+        "other": 0.07190290093421936
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/189.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 1.6312377510985243e-06,
+        "3PT": 0.8893102407455444,
+        "other": 0.1106882393360138
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/139.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6595318913459778,
+        "3PT": 0.3281284272670746,
+        "other": 0.012339727953076363
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/216.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.19151391088962555,
+        "3PT": 0.11999011039733887,
+        "other": 0.6884959936141968
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/346.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.39005666971206665,
+        "3PT": 0.41699105501174927,
+        "other": 0.1929522603750229
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/259.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6808905601501465,
+        "3PT": 0.18056468665599823,
+        "other": 0.13854479789733887
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/327.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.303429514169693,
+        "3PT": 0.13193076848983765,
+        "other": 0.564639687538147
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/146.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9028096795082092,
+        "3PT": 0.06990809738636017,
+        "other": 0.027282139286398888
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/402.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.48507794737815857,
+        "3PT": 0.48394909501075745,
+        "other": 0.030973007902503014
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/291.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.10793577134609222,
+        "3PT": 0.6420687437057495,
+        "other": 0.24999548494815826
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/29.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.16405147314071655,
+        "3PT": 0.19185900688171387,
+        "other": 0.6440895199775696
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/360.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7029263377189636,
+        "3PT": 0.15579526126384735,
+        "other": 0.141278475522995
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/243.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.08845727890729904,
+        "3PT": 0.8238770365715027,
+        "other": 0.08766576647758484
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/157.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.00014767733227927238,
+        "3PT": 0.12443807721138,
+        "other": 0.875414252281189
+      }
+    },
+    {
+      "video": "min-vs-phx-0022400873/245.mp4",
+      "game": "min-vs-phx-0022400873",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.0007903596269898117,
+        "3PT": 0.7751588821411133,
+        "other": 0.22405079007148743
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/213.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1819716840982437,
+        "3PT": 0.6632049083709717,
+        "other": 0.1548234224319458
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/274.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.650054931640625,
+        "3PT": 0.18270108103752136,
+        "other": 0.16724395751953125
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/216.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.41155457496643066,
+        "3PT": 0.07744546979665756,
+        "other": 0.5109999775886536
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/297.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.28010231256484985,
+        "3PT": 0.6441662311553955,
+        "other": 0.07573145627975464
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/60.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.541091799736023,
+        "3PT": 0.3742532432079315,
+        "other": 0.08465495705604553
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/100.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4510031044483185,
+        "3PT": 0.40358713269233704,
+        "other": 0.14540977776050568
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/143.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.3474440276622772,
+        "3PT": 0.20762258768081665,
+        "other": 0.4449334144592285
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/202.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.45489564538002014,
+        "3PT": 0.48873889446258545,
+        "other": 0.05636538565158844
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/97.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4071505665779114,
+        "3PT": 0.29937389492988586,
+        "other": 0.29347559809684753
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/134.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.009808705188333988,
+        "3PT": 0.272384911775589,
+        "other": 0.7178063988685608
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/58.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.12524306774139404,
+        "3PT": 0.31573984026908875,
+        "other": 0.5590170621871948
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/364.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5317566394805908,
+        "3PT": 0.396273672580719,
+        "other": 0.07196970283985138
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/124.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7898173332214355,
+        "3PT": 0.199865460395813,
+        "other": 0.010317259468138218
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/46.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.12097974121570587,
+        "3PT": 0.8638662099838257,
+        "other": 0.015154021792113781
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/75.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9756914973258972,
+        "3PT": 0.02417278289794922,
+        "other": 0.0001357429864583537
+      }
+    },
+    {
+      "video": "dal-vs-gsw-0022401228/259.mp4",
+      "game": "dal-vs-gsw-0022401228",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8180768489837646,
+        "3PT": 0.07028194516897202,
+        "other": 0.11164126545190811
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/268.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.49074944853782654,
+        "3PT": 0.27675896883010864,
+        "other": 0.23249153792858124
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/219.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.034316450357437134,
+        "3PT": 0.6573196053504944,
+        "other": 0.3083639144897461
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/322.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.004609439056366682,
+        "3PT": 0.03212297335267067,
+        "other": 0.9632675647735596
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/282.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8535736799240112,
+        "3PT": 0.0386505126953125,
+        "other": 0.10777580738067627
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/123.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.40464866161346436,
+        "3PT": 0.3418322503566742,
+        "other": 0.25351908802986145
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/15.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.031373098492622375,
+        "3PT": 0.5245937705039978,
+        "other": 0.444033145904541
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/163.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4100656509399414,
+        "3PT": 0.22810402512550354,
+        "other": 0.36183035373687744
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/278.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.3179864287376404,
+        "3PT": 0.21136412024497986,
+        "other": 0.47064945101737976
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/177.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.02051457017660141,
+        "3PT": 0.06299778819084167,
+        "other": 0.9164876937866211
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/233.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7549762725830078,
+        "3PT": 0.16137301921844482,
+        "other": 0.08365066349506378
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/375.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.3222135603427887,
+        "3PT": 0.1368459314107895,
+        "other": 0.540940523147583
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/202.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7073774933815002,
+        "3PT": 0.21781907975673676,
+        "other": 0.074803426861763
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/377.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.08078891783952713,
+        "3PT": 0.14539243280887604,
+        "other": 0.7738186120986938
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/424.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6072883605957031,
+        "3PT": 0.11707382649183273,
+        "other": 0.27563783526420593
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/344.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.3445388376712799,
+        "3PT": 0.46732857823371887,
+        "other": 0.18813253939151764
+      }
+    },
+    {
+      "video": "bos-vs-was-0022401217/136.mp4",
+      "game": "bos-vs-was-0022401217",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.006283125374466181,
+        "3PT": 0.09470003843307495,
+        "other": 0.899016797542572
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/110.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.0683261826634407,
+        "3PT": 0.0008269750978797674,
+        "other": 0.9308468103408813
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/389.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.36575937271118164,
+        "3PT": 0.13706369698047638,
+        "other": 0.4971769452095032
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/164.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.22353020310401917,
+        "3PT": 0.43888339400291443,
+        "other": 0.337586373090744
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/43.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.06984371691942215,
+        "3PT": 0.7678421139717102,
+        "other": 0.16231419146060944
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/105.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.12275314331054688,
+        "3PT": 0.3677097260951996,
+        "other": 0.5095371007919312
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/30.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.17177020013332367,
+        "3PT": 0.6271539330482483,
+        "other": 0.20107592642307281
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/377.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.016980985179543495,
+        "3PT": 0.028772104531526566,
+        "other": 0.9542468786239624
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/28.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.2991361916065216,
+        "3PT": 0.6013920307159424,
+        "other": 0.09947174787521362
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/283.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.21318809688091278,
+        "3PT": 0.5302632451057434,
+        "other": 0.2565486431121826
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/108.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1367928832769394,
+        "3PT": 0.706853449344635,
+        "other": 0.15635371208190918
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/333.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.05423377454280853,
+        "3PT": 0.3697260618209839,
+        "other": 0.5760401487350464
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/380.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.33686351776123047,
+        "3PT": 0.1775529980659485,
+        "other": 0.48558348417282104
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/354.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 6.401303380698664e-06,
+        "3PT": 0.0046811639331281185,
+        "other": 0.9953124523162842
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/2.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.2082754373550415,
+        "3PT": 0.3324805200099945,
+        "other": 0.45924410223960876
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/174.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.11515671014785767,
+        "3PT": 0.48106029629707336,
+        "other": 0.40378299355506897
+      }
+    },
+    {
+      "video": "gsw-vs-bkn-0022400901/340.mp4",
+      "game": "gsw-vs-bkn-0022400901",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.006632769480347633,
+        "3PT": 0.7194325923919678,
+        "other": 0.27393463253974915
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/312.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5184383392333984,
+        "3PT": 0.07214392721652985,
+        "other": 0.4094177484512329
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/253.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.10077205300331116,
+        "3PT": 0.06908371299505234,
+        "other": 0.8301442265510559
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/335.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9889318943023682,
+        "3PT": 0.009784353896975517,
+        "other": 0.0012836727546527982
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/170.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1394413411617279,
+        "3PT": 0.8078747391700745,
+        "other": 0.05268390104174614
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/341.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9092817902565002,
+        "3PT": 0.07873769849538803,
+        "other": 0.01198057271540165
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/186.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.1339120715856552,
+        "3PT": 0.0068767378106713295,
+        "other": 0.8592112064361572
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/99.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.10266855359077454,
+        "3PT": 0.6613094210624695,
+        "other": 0.23602202534675598
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/57.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.2170318067073822,
+        "3PT": 0.3634462356567383,
+        "other": 0.4195219874382019
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/400.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9074305891990662,
+        "3PT": 0.03355814144015312,
+        "other": 0.05901125445961952
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/144.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.08179298788309097,
+        "3PT": 0.08173312991857529,
+        "other": 0.836473822593689
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/74.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.21044951677322388,
+        "3PT": 0.09045443683862686,
+        "other": 0.6990960240364075
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/198.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.661306619644165,
+        "3PT": 0.3383769094944,
+        "other": 0.0003164761874359101
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/233.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.00014666459173895419,
+        "3PT": 0.008197607472538948,
+        "other": 0.991655707359314
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/63.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.12380815297365189,
+        "3PT": 0.3253932595252991,
+        "other": 0.5507985353469849
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/319.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.306100070476532,
+        "3PT": 0.05949346348643303,
+        "other": 0.6344064474105835
+      }
+    },
+    {
+      "video": "sac-vs-hou-0022400862/230.mp4",
+      "game": "sac-vs-hou-0022400862",
+      "split": "train",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.015299108810722828,
+        "3PT": 0.7398329973220825,
+        "other": 0.24486790597438812
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/242.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.04804251343011856,
+        "3PT": 0.8489798903465271,
+        "other": 0.10297762602567673
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/282.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.09736298024654388,
+        "3PT": 0.08717751502990723,
+        "other": 0.8154594898223877
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/322.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7068168520927429,
+        "3PT": 0.2403198927640915,
+        "other": 0.05286324396729469
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/329.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7921647429466248,
+        "3PT": 0.19130052626132965,
+        "other": 0.016534751281142235
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/289.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.009247134439647198,
+        "3PT": 0.10605276376008987,
+        "other": 0.8847001194953918
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/375.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.06968261301517487,
+        "3PT": 0.703400731086731,
+        "other": 0.22691665589809418
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/142.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6951589584350586,
+        "3PT": 0.06281514465808868,
+        "other": 0.24202585220336914
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/197.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7225772738456726,
+        "3PT": 0.2704465687274933,
+        "other": 0.006976112257689238
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/101.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7927231192588806,
+        "3PT": 0.20423546433448792,
+        "other": 0.003041414311155677
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/253.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.39803507924079895,
+        "3PT": 0.5409265160560608,
+        "other": 0.061038438230752945
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/230.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.335034042596817,
+        "3PT": 0.3339122235774994,
+        "other": 0.3310537040233612
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/264.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8381108641624451,
+        "3PT": 0.15277595818042755,
+        "other": 0.009113181382417679
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/15.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8880626559257507,
+        "3PT": 0.10694574564695358,
+        "other": 0.004991523921489716
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/303.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8981063365936279,
+        "3PT": 0.06884083151817322,
+        "other": 0.03305278718471527
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/200.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9772775173187256,
+        "3PT": 0.01963898167014122,
+        "other": 0.0030834919307380915
+      }
+    },
+    {
+      "video": "nyk-vs-mia-0022400869/36.mp4",
+      "game": "nyk-vs-mia-0022400869",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8290176391601562,
+        "3PT": 0.14996325969696045,
+        "other": 0.021019108593463898
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/178.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.28418388962745667,
+        "3PT": 0.4010249972343445,
+        "other": 0.31479108333587646
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/140.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5733866095542908,
+        "3PT": 0.4132760167121887,
+        "other": 0.013337378390133381
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/169.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.45887282490730286,
+        "3PT": 0.3061678409576416,
+        "other": 0.23495930433273315
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/7.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.09808781743049622,
+        "3PT": 0.69754958152771,
+        "other": 0.20436255633831024
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/213.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.05644208565354347,
+        "3PT": 0.3976341784000397,
+        "other": 0.5459237694740295
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/156.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.23380866646766663,
+        "3PT": 0.7286990880966187,
+        "other": 0.03749227896332741
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/305.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1467697024345398,
+        "3PT": 0.8231312036514282,
+        "other": 0.030099155381321907
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/103.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.20083187520503998,
+        "3PT": 0.3561212420463562,
+        "other": 0.44304683804512024
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/340.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.0204934012144804,
+        "3PT": 0.34343311190605164,
+        "other": 0.6360735297203064
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/37.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.0916290208697319,
+        "3PT": 0.6424736976623535,
+        "other": 0.26589730381965637
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/367.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7803958058357239,
+        "3PT": 0.2141524702310562,
+        "other": 0.005451720207929611
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/306.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.04229487478733063,
+        "3PT": 0.3567022979259491,
+        "other": 0.6010028719902039
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/314.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.10682839900255203,
+        "3PT": 0.5995455980300903,
+        "other": 0.29362601041793823
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/75.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.03130576014518738,
+        "3PT": 0.09088337421417236,
+        "other": 0.8778108358383179
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/194.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.019287822768092155,
+        "3PT": 0.11246167123317719,
+        "other": 0.8682505488395691
+      }
+    },
+    {
+      "video": "phi-vs-min-0022400887/239.mp4",
+      "game": "phi-vs-min-0022400887",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.09812231361865997,
+        "3PT": 0.7828480005264282,
+        "other": 0.11902962625026703
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/349.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7709372639656067,
+        "3PT": 0.19160974025726318,
+        "other": 0.03745301812887192
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/252.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.061259787529706955,
+        "3PT": 0.09513584524393082,
+        "other": 0.8436043858528137
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/337.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.43793806433677673,
+        "3PT": 0.3402564525604248,
+        "other": 0.22180549800395966
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/290.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.020852308720350266,
+        "3PT": 0.4244202971458435,
+        "other": 0.5547274351119995
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/388.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.2387910783290863,
+        "3PT": 0.6853699088096619,
+        "other": 0.07583900541067123
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/113.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5368324518203735,
+        "3PT": 0.33982741832733154,
+        "other": 0.1233401745557785
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/418.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.2711026966571808,
+        "3PT": 0.5340984463691711,
+        "other": 0.19479882717132568
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/303.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5144944190979004,
+        "3PT": 0.38372159004211426,
+        "other": 0.10178398340940475
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/107.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5769906640052795,
+        "3PT": 0.06752386689186096,
+        "other": 0.3554854989051819
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/328.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.032883159816265106,
+        "3PT": 0.9474756121635437,
+        "other": 0.01964113861322403
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/138.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7174593806266785,
+        "3PT": 0.1875162124633789,
+        "other": 0.09502442181110382
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/161.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6484664082527161,
+        "3PT": 0.12736110389232635,
+        "other": 0.22417251765727997
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/21.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6178950667381287,
+        "3PT": 0.33561477065086365,
+        "other": 0.046490129083395004
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/5.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.4175254702568054,
+        "3PT": 0.506964921951294,
+        "other": 0.07550960779190063
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/188.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4450794756412506,
+        "3PT": 0.2433665245771408,
+        "other": 0.3115539848804474
+      }
+    },
+    {
+      "video": "cle-vs-chi-0022400886/75.mp4",
+      "game": "cle-vs-chi-0022400886",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.004891431424766779,
+        "3PT": 0.8323208093643188,
+        "other": 0.16278772056102753
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/203.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.29500630497932434,
+        "3PT": 0.0915972962975502,
+        "other": 0.613396406173706
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/321.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.02554147131741047,
+        "3PT": 0.2020701766014099,
+        "other": 0.7723883390426636
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/358.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.40820613503456116,
+        "3PT": 0.5351072549819946,
+        "other": 0.056686654686927795
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/113.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.08971291035413742,
+        "3PT": 0.149026557803154,
+        "other": 0.7612605094909668
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/54.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.12049631029367447,
+        "3PT": 0.0702325850725174,
+        "other": 0.8092710971832275
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/190.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.1014852523803711,
+        "3PT": 0.1923009604215622,
+        "other": 0.7062137722969055
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/142.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.1472398042678833,
+        "3PT": 0.3052489757537842,
+        "other": 0.5475112199783325
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/379.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.06222783774137497,
+        "3PT": 0.1874161958694458,
+        "other": 0.7503559589385986
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/137.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7108623385429382,
+        "3PT": 0.18791525065898895,
+        "other": 0.10122241079807281
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/37.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.08825354278087616,
+        "3PT": 0.2219465672969818,
+        "other": 0.6897999048233032
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/355.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8876851797103882,
+        "3PT": 0.11213210225105286,
+        "other": 0.0001827992673497647
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/238.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6505229473114014,
+        "3PT": 0.21239116787910461,
+        "other": 0.13708585500717163
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/140.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.21824966371059418,
+        "3PT": 0.22560955584049225,
+        "other": 0.5561407804489136
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/26.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6060560345649719,
+        "3PT": 0.22074003517627716,
+        "other": 0.1732039451599121
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/126.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.3866487741470337,
+        "3PT": 0.2084367871284485,
+        "other": 0.4049144685268402
+      }
+    },
+    {
+      "video": "sas-vs-phi-0022400394/269.mp4",
+      "game": "sas-vs-phi-0022400394",
+      "split": "validation",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5305517911911011,
+        "3PT": 0.3846715986728668,
+        "other": 0.08477660268545151
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/384.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8819741010665894,
+        "3PT": 0.07659626007080078,
+        "other": 0.041429683566093445
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/117.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9963305592536926,
+        "3PT": 0.0026575084775686264,
+        "other": 0.0010119618382304907
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/153.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.12103539705276489,
+        "3PT": 0.5042520761489868,
+        "other": 0.3747125267982483
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/356.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1818898767232895,
+        "3PT": 0.5170779228210449,
+        "other": 0.3010322153568268
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/412.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.3684295415878296,
+        "3PT": 0.2429293841123581,
+        "other": 0.3886410593986511
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/396.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.016392167657613754,
+        "3PT": 0.19265462458133698,
+        "other": 0.7909532189369202
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/326.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8120911121368408,
+        "3PT": 0.09497048705816269,
+        "other": 0.0929383710026741
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/305.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.34871572256088257,
+        "3PT": 0.06729072332382202,
+        "other": 0.5839936137199402
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/354.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.4185779392719269,
+        "3PT": 0.47930553555488586,
+        "other": 0.10211650282144547
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/53.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8937695026397705,
+        "3PT": 0.09248799085617065,
+        "other": 0.013742438517510891
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/152.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.24726097285747528,
+        "3PT": 0.6527487635612488,
+        "other": 0.09999022632837296
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/312.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8395081162452698,
+        "3PT": 0.13420404493808746,
+        "other": 0.026287754997611046
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/390.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.5251524448394775,
+        "3PT": 0.10940642654895782,
+        "other": 0.3654411733150482
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/253.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.18952777981758118,
+        "3PT": 0.12856729328632355,
+        "other": 0.6819049715995789
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/292.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8685624003410339,
+        "3PT": 0.062402356415987015,
+        "other": 0.06903524696826935
+      }
+    },
+    {
+      "video": "hou-vs-okc-0022400879/220.mp4",
+      "game": "hou-vs-okc-0022400879",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4924851059913635,
+        "3PT": 0.47250473499298096,
+        "other": 0.03501022234559059
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/402.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.43083712458610535,
+        "3PT": 0.3612285256385803,
+        "other": 0.20793437957763672
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/387.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.41930946707725525,
+        "3PT": 0.36637815833091736,
+        "other": 0.21431241929531097
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/69.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.3366784155368805,
+        "3PT": 0.6402361989021301,
+        "other": 0.023085372522473335
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/125.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.36090293526649475,
+        "3PT": 0.6165700554847717,
+        "other": 0.022526970133185387
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/131.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.24196961522102356,
+        "3PT": 0.5016075372695923,
+        "other": 0.25642281770706177
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/50.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1609366238117218,
+        "3PT": 0.5824890732765198,
+        "other": 0.25657427310943604
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/111.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.05800342559814453,
+        "3PT": 0.5501701831817627,
+        "other": 0.3918263912200928
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/237.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.27011194825172424,
+        "3PT": 0.653847873210907,
+        "other": 0.07604018598794937
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/191.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.8031854629516602,
+        "3PT": 0.1183096170425415,
+        "other": 0.07850489020347595
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/405.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.22626227140426636,
+        "3PT": 0.2958214282989502,
+        "other": 0.47791633009910583
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/344.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.4551236033439636,
+        "3PT": 0.4099310636520386,
+        "other": 0.13494528830051422
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/349.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.12666621804237366,
+        "3PT": 0.41039425134658813,
+        "other": 0.462939590215683
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/157.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.08507252484560013,
+        "3PT": 0.46509480476379395,
+        "other": 0.4498326778411865
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/39.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6863148808479309,
+        "3PT": 0.29720231890678406,
+        "other": 0.01648280769586563
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/333.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.3253650367259979,
+        "3PT": 0.6172976493835449,
+        "other": 0.05733729526400566
+      }
+    },
+    {
+      "video": "phi-vs-cha-0022401222/169.mp4",
+      "game": "phi-vs-cha-0022401222",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.07992920279502869,
+        "3PT": 0.3198065459728241,
+        "other": 0.6002642512321472
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/262.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.10201982408761978,
+        "3PT": 0.44227004051208496,
+        "other": 0.45571017265319824
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/391.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.7894951701164246,
+        "3PT": 0.12171648442745209,
+        "other": 0.08878836035728455
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/312.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.024447346106171608,
+        "3PT": 0.03849496692419052,
+        "other": 0.9370576739311218
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/379.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.06198257580399513,
+        "3PT": 0.16941821575164795,
+        "other": 0.7685992121696472
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/207.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.24978655576705933,
+        "3PT": 0.6010499000549316,
+        "other": 0.14916348457336426
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/23.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.143717959523201,
+        "3PT": 0.27665233612060547,
+        "other": 0.5796297192573547
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/311.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.32760798931121826,
+        "3PT": 0.016321761533617973,
+        "other": 0.6560702323913574
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/121.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.1655554175376892,
+        "3PT": 0.695724606513977,
+        "other": 0.13871996104717255
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/86.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.17332249879837036,
+        "3PT": 0.26520830392837524,
+        "other": 0.5614691972732544
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/171.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.24535800516605377,
+        "3PT": 0.4068889319896698,
+        "other": 0.3477530777454376
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/152.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.3551956117153168,
+        "3PT": 0.4878190755844116,
+        "other": 0.15698525309562683
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/269.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.16507983207702637,
+        "3PT": 0.43887218832969666,
+        "other": 0.3960479497909546
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/195.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.09513199329376221,
+        "3PT": 0.33136051893234253,
+        "other": 0.5735074877738953
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/254.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.3860965371131897,
+        "3PT": 0.5235189199447632,
+        "other": 0.09038454294204712
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/179.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.05868712440133095,
+        "3PT": 0.2047451138496399,
+        "other": 0.7365677356719971
+      }
+    },
+    {
+      "video": "mil-vs-dal-0022400865/372.mp4",
+      "game": "mil-vs-dal-0022400865",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.10740109533071518,
+        "3PT": 0.7785325646400452,
+        "other": 0.11406630277633667
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/108.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.2829623222351074,
+        "3PT": 0.26771092414855957,
+        "other": 0.449326753616333
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/236.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.16903060674667358,
+        "3PT": 0.19700296223163605,
+        "other": 0.6339663863182068
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/159.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.01993449218571186,
+        "3PT": 0.050967276096343994,
+        "other": 0.9290982484817505
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/189.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.9938278794288635,
+        "3PT": 0.005284752696752548,
+        "other": 0.0008873587939888239
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/50.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "prediction": "2PT",
+      "probabilities": {
+        "2PT": 0.6959645748138428,
+        "3PT": 0.2368934154510498,
+        "other": 0.067142054438591
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/341.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.1496930867433548,
+        "3PT": 0.0635097548365593,
+        "other": 0.7867971658706665
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/160.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.03962908312678337,
+        "3PT": 0.14276878535747528,
+        "other": 0.8176021575927734
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/42.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.014659431762993336,
+        "3PT": 0.08563777059316635,
+        "other": 0.8997028470039368
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/333.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.1138543114066124,
+        "3PT": 0.268477201461792,
+        "other": 0.6176684498786926
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/168.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.03432796150445938,
+        "3PT": 0.8323602080345154,
+        "other": 0.13331179320812225
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/138.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.07436519116163254,
+        "3PT": 0.06212082505226135,
+        "other": 0.8635139465332031
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/273.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.4437779486179352,
+        "3PT": 0.5551818013191223,
+        "other": 0.0010401774197816849
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/208.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "3PT",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.27807512879371643,
+        "3PT": 0.4839753806591034,
+        "other": 0.23794952034950256
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/276.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.012053790502250195,
+        "3PT": 0.0455455519258976,
+        "other": 0.9424006938934326
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/133.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "other",
+      "prediction": "3PT",
+      "probabilities": {
+        "2PT": 0.3076135218143463,
+        "3PT": 0.559797465801239,
+        "other": 0.13258902728557587
+      }
+    },
+    {
+      "video": "okc-vs-sas-0022400871/328.mp4",
+      "game": "okc-vs-sas-0022400871",
+      "split": "test",
+      "label": "2PT",
+      "prediction": "other",
+      "probabilities": {
+        "2PT": 0.12028035521507263,
+        "3PT": 0.3841882348060608,
+        "other": 0.49553143978118896
+      }
+    }
+  ]
+}

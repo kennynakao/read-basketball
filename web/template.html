@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0c">
+<meta name="description" content="Play a possession, lock a 1.5-second forecast and watch the outcome. An interactive experiment in forecasting basketball actions from ten players’ movements.">
+<title>READ — Basketball film room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230c0c0c'/%3E%3Cpath d='M14 6h8L11 34H3zm12 0h8L23 34h-8z' fill='%23ffdf36'/%3E%3C/svg%3E">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18L21 12z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M5 5v6h6M5 11a8 8 0 1 1 1 6"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.56.11.77-.24.77-.54v-2.12c-3.18.69-3.85-1.36-3.85-1.36-.52-1.32-1.27-1.68-1.27-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.75 1.19 1.75 1.19 1.03 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.73-1.54-2.54-.29-5.2-1.27-5.2-5.64 0-1.25.44-2.27 1.17-3.07-.11-.29-.5-1.45.12-3.03 0 0 .96-.31 3.14 1.17 1.82-.5 3.84-.5 5.7 0 2.17-1.48 3.13-1.17 3.13-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.38-2.68 5.35-5.22 5.64.42.36.78 1.06.78 2.13v3.13c0 .31.2.66.78.54A11.4 11.4 0 0 0 12 .8Z"/></symbol>
+</defs></svg>
+<header><div class="shell head">
+<a class="brand" href="#room" aria-label="READ home"><b aria-hidden="true"></b>READ</a>
+<nav><a href="#room" class="current">Film room</a><a href="#method">How it works</a><a href="#results">Results</a></nav>
+<a class="git" href="https://github.com/kennynakao/read-basketball" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a></div></header>
+<main class="shell" id="room">
+<section class="intro"><div><h1>Read the play.</h1><p>Freeze an NBA possession. See what the model expects in the next 1.5 seconds.</p></div><button class="outline" id="watch"><svg><use href="#play"/></svg>Watch demo</button></section>
+<div class="error" id="error" hidden></div>
+<section class="stage" aria-label="Interactive game replay">
+<div class="viewer">
+<div class="game"><div id="teams">Loading tracking…</div><div id="clock"></div></div>
+<div class="floor"><canvas id="court" width="1500" height="800" aria-label="Overhead court showing tracked positions of both teams and the ball"></canvas>
+<div class="badge" id="phase">Tracking</div><div class="legend" id="key"></div></div>
+<div class="scrubline"><div id="timeline"><div id="progress"></div><div class="tick"></div><input aria-label="Position relative to forecast" type="range" min="0" value="0" max="1000" id="slider"></div></div>
+<div class="controls">
+<button id="toggle" class="icon" aria-label="Play"><svg><use href="#play"/></svg></button><button id="rewind" class="icon" aria-label="Replay possession" title="Replay possession"><svg><use href="#again"/></svg></button>
+<span id="time"></span><div class="spacer"></div>
+<button id="trails" aria-pressed="true">Trails</button><button id="names" aria-pressed="true">Names</button><button id="speed" title="Playback speed">1×</button></div>
+</div>
+<aside><div class="asidetop"><span id="lock"><svg><use href="#lock"/></svg>Forecast</span><span id="kind"></span></div>
+<div id="forecast" aria-live="polite"></div>
+<div id="bars"></div><div id="explain"></div><div class="bottom"><button id="reveal" class="primary">Show outcome</button></div>
+</aside></section>
+<div class="pager"><div><button class="prevnext" id="prior" aria-label="Previous replay"><svg><use href="#prev"/></svg></button><span id="counter">—</span><button class="prevnext" id="nextclip" aria-label="Next replay"><svg><use href="#next"/></svg></button></div>
+<label class="field">Model <select id="mode" aria-label="Change model"><option value="patterns">Team patterns</option><option value="model">On-ball actions</option></select></label>
+<button class="textbutton" id="openlog">Browse plays</button></div>
+<section class="section" id="method"><div class="column"><h2>How it works</h2><p class="lede">What can you learn from half a second of movement?</p><p>Each replay starts at the forecast frame. The percentages rank the model’s choices and can overstate its confidence. Rewind to see the setup. The browser runs the fitted model using only the earlier positions and the ball handler at the freeze.</p>
+<button class="outline" id="openimport">Test your own tracking</button></div>
+<div class="column"><details open><summary>From film to court coordinates</summary><p>For archived games, SportVU supplies a time series of player positions. With new video, the Python tool detects people with YOLO. A reviewer marks the court, checks identities through overlaps and selects the ball handler. The website accepts that reviewed tracking file.</p></details>
+<details><summary>How the model makes a call</summary><p>Two snapshots supply 93 measurements, including speed, distance to the rim, defender spacing and passing lanes. The models see the measurements without player names or play labels. Their highest score becomes the call. The scores rank options and are not calibrated odds.</p></details>
+<details><summary>What counts as a play?</summary><p>The team model looks for a handoff, possible screen, give-and-go, kick-out or reversal. The on-ball model looks for a pass, drive, possible screen or shot. Other means no qualifying movement starts within the forecast window. A tracking pattern can match more than one coaching concept.</p></details>
+<details><summary>How the models were trained</summary><p>In Azure Cloud Shell, the team model learned from 14 games and the on-ball model learned from 52. Each used earlier games for training and validation. The model was frozen before evaluation on later games. A separate test on 288 video clips used the first 0.8 seconds to classify a captioned event. The captions lack exact timing, so those scores measure a different task.</p></details>
+<details><summary>How the result is checked</summary><p>Once a call is locked, later frames reveal the tracking label. For example, a kick-out starts within 14 feet of the rim and reaches a teammate at least 20 feet away. A return pass can confirm a give-and-go after the forecast window ends. The timing refers to the start of the pattern.</p></details></div></section>
+<section class="section" id="results"><div class="column"><h2>Test results</h2><p class="lede">Every eligible window counts.</p><p id="scope"></p><p>The model fell short of 95% accuracy. Counting every quiet window rewards calling “other.” Macro F1 gives each class equal weight. High overall accuracy can hide missed actions.</p><div class="field"><select id="bench" aria-label="Benchmark model"><option value="patterns">Team patterns · pilot</option><option value="model">On-ball actions · pilot</option></select></div></div>
+<div class="column" id="metrics"></div></section>
+<section class="sources"><p>Independent research using archived basketball tracking. This demo has no affiliation with the NBA or its teams.</p><a target="_blank" rel="noopener" href="https://github.com/kennynakao/read-basketball">Code and data sources</a></section>
+</main>
+<dialog id="demo"><button class="close" aria-label="Close video">×</button><video playsinline controls preload="none" src="@@VIDEO@@"></video></dialog>
+<dialog id="log"><div class="loghead"><h3>Play log</h3><button class="close" aria-label="Close play log">×</button></div>
+<p id="lognote">Review selected calls and misses. The full test results include every eligible cutoff.</p>
+<div class="filters"><select id="filter" aria-label="Filter by forecast"></select><select id="correct" aria-label="Filter by result"><option value="all">All results</option><option value="yes">Matched</option><option value="no">Missed</option></select><button id="csv">Export CSV</button></div><div id="logrows"></div></dialog>
+<dialog id="import"><div class="loghead"><h3>Run a forecast</h3><button class="close" aria-label="Close import">×</button></div><p>Open a JSON file with ten tracked players, a handler and two positions about half a second apart. Data stays on this device.</p><a id="example" download="example.json">Download sample input</a><label class="upload">Choose tracking file<input type="file" id="file" accept=".json,application/json"></label><div id="answer" aria-live="polite"></div><p id="azurecopy"></p></dialog>
+<script id="payload" type="application/octet-stream">@@DATA@@</script>
+<script>@@ENGINE@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

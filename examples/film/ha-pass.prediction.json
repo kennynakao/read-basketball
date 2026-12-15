@@ -1,0 +1,13 @@
+{
+  "horizonSeconds": 1.5,
+  "prediction": "pass",
+  "probabilities": {
+    "other": 0.3232295950792164,
+    "pass": 0.4945541683225096,
+    "drive": 0.12652498913797344,
+    "screen": 0.024022890176376228,
+    "shot": 0.03166835728392438
+  },
+  "handler": "H",
+  "inputEndTime": 0.0
+}

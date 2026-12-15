@@ -1,0 +1,92 @@
+{
+  "39": {
+    "H": {
+      "source": "yolo-observation",
+      "trackId": 5
+    },
+    "A": {
+      "source": "yolo-observation",
+      "trackId": 2
+    },
+    "B": {
+      "source": "yolo-observation",
+      "trackId": 9
+    },
+    "C": {
+      "source": "yolo-observation",
+      "trackId": 6
+    },
+    "D": {
+      "source": "yolo-observation",
+      "trackId": 11
+    },
+    "X1": {
+      "source": "yolo-observation",
+      "trackId": 1
+    },
+    "X2": {
+      "source": "yolo-observation",
+      "trackId": 3
+    },
+    "X3": {
+      "source": "yolo-observation",
+      "trackId": 10
+    },
+    "X4": {
+      "source": "yolo-observation",
+      "trackId": 8
+    },
+    "X5": {
+      "source": "yolo-observation",
+      "trackId": 4
+    }
+  },
+  "54": {
+    "H": {
+      "source": "yolo-observation",
+      "trackId": 5
+    },
+    "A": {
+      "source": "human-marked",
+      "imageFoot": [
+        898.0,
+        576.0
+      ]
+    },
+    "B": {
+      "source": "human-marked",
+      "imageFoot": [
+        735.0,
+        861.0
+      ]
+    },
+    "C": {
+      "source": "yolo-observation",
+      "trackId": 6
+    },
+    "D": {
+      "source": "yolo-observation",
+      "trackId": 11
+    },
+    "X1": {
+      "source": "yolo-observation",
+      "trackId": 1
+    },
+    "X2": {
+      "source": "yolo-observation",
+      "trackId": 3
+    },
+    "X3": {
+      "source": "yolo-observation",
+      "trackId": 10
+    },
+    "X4": {
+      "source": "yolo-observation",
+      "trackId": 8
+    },
+    "X5": {
+      "source": "yolo-observation",
+      "trackId": 4
+    }
+  }
+}

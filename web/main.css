@@ -170,3 +170,30 @@ dialog p{margin:12px 0 18px;font-size:14px}
 }
 @media(max-width:365px){.head{gap:12px}nav{gap:10px}.intro .outline{font-size:11px}.pager select{width:108px}.pager{gap:5px}.textbutton{padding-left:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+[hidden]{display:none!important}
+#scopeInput{margin:-18px 0 30px;font-size:13px;color:var(--muted);max-width:76ch}
+#scopeInput:empty{display:none}
+.bench-controls{display:flex;flex-wrap:wrap;gap:12px}
+.bench-controls select{max-width:100%}
+table caption{text-align:left;font-weight:700;padding:0 0 11px;color:var(--bright)}
+table.comparison{margin-bottom:30px}
+tbody th{text-align:left;font-weight:500}
+tbody tr.active-row{color:var(--gold)}
+@media(max-width:680px){#scopeInput{margin:-12px 0 24px}.bench-controls .field{max-width:100%}}
+
+.pager{flex-wrap:wrap}
+#film-reads th:first-child{white-space:normal;padding-right:10px}
+#film-reads td,#film-reads th:not(:first-child){padding-left:10px}
+#film-reads .strong{color:var(--gold)}
+@media(max-width:740px){#film-reads td,#film-reads th{font-size:11px}#film-reads td,#film-reads th:not(:first-child){padding-left:4px}.section>.column{min-width:0}.comparison th{white-space:normal}.comparison th:nth-child(1){max-width:135px}}
+
+#compare-play{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:10px;overflow:hidden;margin:-20px 0 30px}
+#compare-play button{padding:15px 20px;justify-content:space-between;background:#111;text-align:left;font-size:14px}
+#compare-play button[aria-pressed=true]{background:#1b1b18}
+#compare-play span{font-weight:400;color:#bbb}
+#compare-play b{font-size:17px;letter-spacing:-.02em}
+#compare-play button[aria-pressed=true] b{color:var(--gold)}
+#compare-play button:focus-visible{outline-offset:-4px}
+@media(max-width:850px){#compare-play button{padding:11px;flex-direction:column;align-items:start;gap:1px}}
+@media(max-width:680px){#compare-play{margin:-8px 0 23px}#compare-play button{padding:8px;white-space:normal}#compare-play span{font-size:11px}#compare-play b{font-size:14px}}

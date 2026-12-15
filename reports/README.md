@@ -1,4 +1,6 @@
-# READ on Azure
+# Earlier READ experiments on Azure
+
+For the new action model and the updated comparisons, see the [v2 model report](V2.md).
 
 The reported runs used Python 3.12 on an ephemeral Azure Cloud Shell CPU session. The optional Azure ML job template is a separate path. No dedicated VM or GPU was required for the reported runs. Raw games and broadcast clips are excluded.
 

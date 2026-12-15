@@ -363,7 +363,8 @@ def inference(doc,weights):
             raise ValueError("Provide all ten finite court positions in feet.")
         return value
     x=scale_features(floor(current),floor(previous),teams,ids.index(handler),dt)
-    scores=encoded(weights,x[None])[0]
+    from hybrid import infer
+    scores=infer(weights,x[None])[0]
     return {"horizonSeconds":HORIZON,"prediction":LABELS[int(scores.argmax())],"probabilities":dict(zip(LABELS,map(float,scores))),
             "handler":handler,"inputEndTime":current["t"]}
 

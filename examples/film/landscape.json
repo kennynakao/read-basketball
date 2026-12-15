@@ -1,0 +1,38 @@
+[
+  {
+    "id": "24",
+    "handler": "Taurean Prince",
+    "game": "MIL vs DAL",
+    "file": "landscape-24.input.json",
+    "trueAction": "pass",
+    "source": "https://huggingface.co/datasets/GabrieleGiudici/BARD/resolve/37196c0f28f72c14c2923768eaaac1f9eee0515e/mil-vs-dal-0022400865/195.mp4",
+    "sha256": "229a0e086460539d33e097cd2f4852b70e775f462b6815cb7508e35d8ad6d1c7",
+    "cutoffFrame": 210,
+    "releaseFrame": 258,
+    "fps": 60
+  },
+  {
+    "id": "22",
+    "handler": "Damian Lillard",
+    "game": "MIL vs DAL",
+    "file": "landscape-22.input.json",
+    "trueAction": "pass",
+    "source": "https://huggingface.co/datasets/GabrieleGiudici/BARD/resolve/37196c0f28f72c14c2923768eaaac1f9eee0515e/mil-vs-dal-0022400865/152.mp4",
+    "sha256": "e24e1b5ab045e01c283d008f8474e1f64e93ea9d15ffafa6f56b9364c3a3ffca",
+    "cutoffFrame": 196,
+    "releaseFrame": 260,
+    "fps": 60
+  },
+  {
+    "id": "30",
+    "handler": "Jalen Williams",
+    "game": "OKC vs SAS",
+    "file": "landscape-30.input.json",
+    "trueAction": "pass",
+    "source": "https://huggingface.co/datasets/GabrieleGiudici/BARD/resolve/37196c0f28f72c14c2923768eaaac1f9eee0515e/okc-vs-sas-0022400871/333.mp4",
+    "sha256": "ec3c0fa63f99a74a0944db8c256534be76745a4c84ea64fb629f6f2ea9e15b0a",
+    "cutoffFrame": 150,
+    "releaseFrame": 190,
+    "fps": 60
+  }
+]

@@ -1,4 +1,4 @@
-/* Causal, position-only inference matching src/forecast.py and src/patterns.py. */
+/* Causal inference from two snapshots or a frozen 150-feature prefix. */
 (function (root) {
   'use strict';
 
@@ -93,9 +93,10 @@
       && PATTERN_LABELS.every((label, i) => weights.labels[i] === label);
   }
 
-  function forward(row, weights, labels) {
+  function forward(row, weights, labels, width = FEATURE_COUNT) {
     const {mean: center, spread, layers} = weights;
-    if (center?.length !== FEATURE_COUNT || spread?.length !== FEATURE_COUNT
+    if (row.length !== width || row.some(value => !Number.isFinite(value))
+        || center?.length !== width || spread?.length !== width
         || !Array.isArray(layers) || layers.length === 0
         || center.some(value => !Number.isFinite(value))
         || spread.some(value => !Number.isFinite(value) || value <= 0)) {
@@ -152,7 +153,7 @@
     const row = features(floor(current, ids, strictBounds), floor(previous, ids, strictBounds),
       teams, ids.indexOf(handler), dt);
     const labels = isPatternModel(weights) ? PATTERN_LABELS : ACTION_LABELS;
-    const probabilities = forward(row, weights, labels);
+    const probabilities = mixScores(row, weights, labels);
     const best = probabilities.reduce((index, value, i) => value > probabilities[index] ? i : index, 0);
     return {
       horizonSeconds: HORIZON_SECONDS,
@@ -161,6 +162,73 @@
       handler,
       inputEndTime: current.t
     };
+  }
+
+  const checkedTrees=new WeakSet();
+  function mixScores(row, weights, labels, width) {
+    const base = forward(weights.mix ? row.map(Math.fround) : row, weights, labels, width);
+    const mix = weights.mix;
+    if (mix == null) return base;
+  
+    const classes = 5;
+    const validVector = (values, size) => Array.isArray(values) && values.length === size
+      && Array.from(values).every(Number.isFinite);
+    const {alpha, offset, trees} = mix;
+    const features = width === undefined ? row.length : width;
+    if (!Array.isArray(labels) || labels.length !== classes
+        || !Number.isInteger(features) || features <= 0 || !validVector(row, features)
+        || !validVector(base, classes) || !base.some(p => p > 0)
+        || base.some(p => p < 0 || p > 1)
+        || !Number.isFinite(alpha) || !validVector(offset, classes) || !Array.isArray(trees)) {
+      throw new Error('Invalid READ mixture dimensions or values.');
+    }
+  
+    const sums = Array(classes).fill(0);
+    for (const [i, tree] of trees.entries()) {
+      if (!Array.isArray(tree) || tree.length === 0) {
+        throw new Error('A READ mixture tree needs a root node.');
+      }
+      if(!checkedTrees.has(tree)) for (const node of tree) {
+        if (!Array.isArray(node) || ![1, 4].includes(node.length) || !validVector(node, node.length)) {
+          throw new Error('Invalid READ mixture tree node.');
+        }
+        if (node.length === 4) {
+          const [feature, , left, right] = node;
+          if (!Number.isInteger(feature) || feature < 0 || feature >= features
+              || [left, right].some(child => !Number.isInteger(child) || child < 0 || child >= tree.length)) {
+            throw new Error('Invalid READ mixture tree index.');
+          }
+        }
+      }
+  
+      checkedTrees.add(tree);
+      let index = 0;
+      let leaf;
+      for (let steps = 0; steps < tree.length; steps++) {
+        const node = tree[index];
+        if (node.length === 1) {
+          leaf = node[0];
+          break;
+        }
+        const [feature, threshold, left, right] = node;
+        index = Math.fround(row[feature]) <= threshold ? left : right;
+      }
+      if (leaf === undefined) throw new Error('A READ mixture tree contains a traversal cycle.');
+      sums[i % classes] += leaf;
+    }
+  
+    if (sums.some(value => !Number.isFinite(value))) {
+      throw new Error('Invalid READ mixture tree sum.');
+    }
+    const logits = base.map((score, i) => (alpha === 1 ? 0 : (1 - alpha) * Math.log(Math.max(score,1e-100)))
+      + alpha * sums[i] + offset[i]);
+    const peak = Math.max(...logits);
+    if (!Number.isFinite(peak) || logits.some(Number.isNaN)) {
+      throw new Error('Invalid READ mixture scores.');
+    }
+    const exponentials = logits.map(value => Math.exp(value - peak));
+    const total = exponentials.reduce((sum, value) => sum + value, 0);
+    return exponentials.map(value => value / total);
   }
 
   function READpredict(doc, weights) {
@@ -195,6 +263,14 @@
   // The archived benchmark retained finite tracking points beyond the live input bounds.
   READpredict.fromExactReplayFrames = (doc, weights, priorFrame, cutoffFrame) =>
     predictFromPair(doc, weights, priorFrame, cutoffFrame, false);
+
+  READpredict.fromMotionPrefix = (row, weights) => {
+    if (!Array.isArray(row)) throw new Error('Missing archived motion features.');
+    const scores = mixScores(row, weights, ACTION_LABELS, 150);
+    const best = scores.reduce((index, value, i) => value > scores[index] ? i : index, 0);
+    return {horizonSeconds: HORIZON_SECONDS, prediction: ACTION_LABELS[best],
+      probabilities: Object.fromEntries(ACTION_LABELS.map((label, i) => [label, scores[i]]))};
+  };
 
   root.READpredict = READpredict;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -1,5 +1,9 @@
 # Broadcast forecast inputs
 
+For v2, [the film audit](../../reports/v2-film.json) compares the original and updated two-snapshot models. The three landscape files reproduce the reviewed coordinates in the latest video. [Their manifest](landscape.json) lists handlers, source video hashes, freeze frames and pass releases. Only two observations and the handler enter the position model. Run `python tools/check_film.py` from the project root to score all seven cutoffs.
+
+## Earlier pilot
+
 These four checked examples use numeric court and player annotations from two Cleveland possessions. The geometry files include public source references, SHA-256 fingerprints, and the court coordinate convention. Each model input ends at its forecast cutoff.
 
 | Example | Call | Next action on film |

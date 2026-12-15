@@ -1,0 +1,296 @@
+{
+  "ha-pass.input.json": {
+    "observed": "pass",
+    "old": {
+      "horizonSeconds": 1.5,
+      "prediction": "pass",
+      "probabilities": {
+        "other": 0.33862447961450765,
+        "pass": 0.5331249346134963,
+        "drive": 0.07431585672393565,
+        "screen": 0.026174345267686083,
+        "shot": 0.027760383780374327
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "neuralPosition": {
+      "horizonSeconds": 1.5,
+      "prediction": "pass",
+      "probabilities": {
+        "other": 0.3817053214022894,
+        "pass": 0.5849111425951794,
+        "drive": 0.022897698971473385,
+        "screen": 0.006465309571934172,
+        "shot": 0.004020527459123531
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "position": {
+      "horizonSeconds": 1.5,
+      "prediction": "pass",
+      "probabilities": {
+        "other": 0.4464391179277322,
+        "pass": 0.5048930898442129,
+        "drive": 0.03389896611638293,
+        "screen": 0.0073269043395788516,
+        "shot": 0.007441921772093097
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    }
+  },
+  "ha-shot.input.json": {
+    "observed": "shot",
+    "old": {
+      "horizonSeconds": 1.5,
+      "prediction": "shot",
+      "probabilities": {
+        "other": 0.17597322244215405,
+        "pass": 0.11122691314633569,
+        "drive": 0.004880962290831232,
+        "screen": 0.0006410874552524355,
+        "shot": 0.7072778146654266
+      },
+      "handler": "A",
+      "inputEndTime": 0.0
+    },
+    "neuralPosition": {
+      "horizonSeconds": 1.5,
+      "prediction": "shot",
+      "probabilities": {
+        "other": 0.2632129333090591,
+        "pass": 0.13152553037031464,
+        "drive": 0.0041504917417557385,
+        "screen": 0.001613752226079297,
+        "shot": 0.5994972923527913
+      },
+      "handler": "A",
+      "inputEndTime": 0.0
+    },
+    "position": {
+      "horizonSeconds": 1.5,
+      "prediction": "shot",
+      "probabilities": {
+        "other": 0.21478382716148592,
+        "pass": 0.11741309361151288,
+        "drive": 0.003425742993742629,
+        "screen": 0.0012558989290247075,
+        "shot": 0.6631214373042339
+      },
+      "handler": "A",
+      "inputEndTime": 0.0
+    }
+  },
+  "second-pass.input.json": {
+    "observed": "pass",
+    "old": {
+      "horizonSeconds": 1.5,
+      "prediction": "screen",
+      "probabilities": {
+        "other": 0.2331589378315583,
+        "pass": 0.09768494307749595,
+        "drive": 0.22409541195218904,
+        "screen": 0.410566804603425,
+        "shot": 0.03449390253533175
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "neuralPosition": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.35499438207273404,
+        "pass": 0.11868067407058802,
+        "drive": 0.35478919358440125,
+        "screen": 0.11809088013868875,
+        "shot": 0.053444870133587855
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "position": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.39710291545200455,
+        "pass": 0.11675646468669994,
+        "drive": 0.3266573798173309,
+        "screen": 0.1332891618095546,
+        "shot": 0.026194078234410043
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    }
+  },
+  "second-shot.input.json": {
+    "observed": "shot",
+    "old": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.774923448323542,
+        "pass": 0.15582903992323793,
+        "drive": 0.036232499623946327,
+        "screen": 0.029656707593240208,
+        "shot": 0.0033583045360336115
+      },
+      "handler": "A",
+      "inputEndTime": 0.0
+    },
+    "neuralPosition": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.8164793075368665,
+        "pass": 0.1160262717443356,
+        "drive": 0.05672906748010611,
+        "screen": 0.006819123262685155,
+        "shot": 0.003946229976006787
+      },
+      "handler": "A",
+      "inputEndTime": 0.0
+    },
+    "position": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.8069625765922648,
+        "pass": 0.127385256605663,
+        "drive": 0.05561091927955221,
+        "screen": 0.006967118442300035,
+        "shot": 0.003074129080220086
+      },
+      "handler": "A",
+      "inputEndTime": 0.0
+    }
+  },
+  "landscape-24.input.json": {
+    "observed": "pass",
+    "old": {
+      "horizonSeconds": 1.5,
+      "prediction": "pass",
+      "probabilities": {
+        "other": 0.4077240382531222,
+        "pass": 0.47456058939119183,
+        "drive": 0.07018047127191598,
+        "screen": 0.020131602188400908,
+        "shot": 0.027403298895369084
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "neuralPosition": {
+      "horizonSeconds": 1.5,
+      "prediction": "pass",
+      "probabilities": {
+        "other": 0.3899688870964312,
+        "pass": 0.49145067754709504,
+        "drive": 0.08685010973898796,
+        "screen": 0.003822164532968143,
+        "shot": 0.027908161084517533
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "position": {
+      "horizonSeconds": 1.5,
+      "prediction": "pass",
+      "probabilities": {
+        "other": 0.42692046248722415,
+        "pass": 0.42852885163292076,
+        "drive": 0.1017143277645474,
+        "screen": 0.003979089784875708,
+        "shot": 0.038857268330432085
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    }
+  },
+  "landscape-22.input.json": {
+    "observed": "pass",
+    "old": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.7748954412381179,
+        "pass": 0.05164566394687971,
+        "drive": 0.11325027543779742,
+        "screen": 0.0572248330534977,
+        "shot": 0.0029837863237071713
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "neuralPosition": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.8237290939221198,
+        "pass": 0.053894290888930954,
+        "drive": 0.09111686356374642,
+        "screen": 0.025913264584595464,
+        "shot": 0.005346487040607262
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "position": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.7826403304911353,
+        "pass": 0.08018218097117484,
+        "drive": 0.10830698857503526,
+        "screen": 0.02013263546077544,
+        "shot": 0.008737864501879192
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    }
+  },
+  "landscape-30.input.json": {
+    "observed": "pass",
+    "old": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.38226718766435674,
+        "pass": 0.227354293763009,
+        "drive": 0.1656865845757148,
+        "screen": 0.21436206517300754,
+        "shot": 0.010329868823911839
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "neuralPosition": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.43357222786507865,
+        "pass": 0.3416443588344592,
+        "drive": 0.15661071258505638,
+        "screen": 0.05693030080398618,
+        "shot": 0.011242399911419423
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    },
+    "position": {
+      "horizonSeconds": 1.5,
+      "prediction": "other",
+      "probabilities": {
+        "other": 0.43145558620127955,
+        "pass": 0.2562271768146052,
+        "drive": 0.25637471134503415,
+        "screen": 0.04912434034584309,
+        "shot": 0.006818185293237952
+      },
+      "handler": "H",
+      "inputEndTime": 0.0
+    }
+  }
+}

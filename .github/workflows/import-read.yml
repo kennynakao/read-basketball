@@ -14,12 +14,15 @@ jobs:
       - name: Check release digest and expand project files
         run: |
           set -euo pipefail
-          echo '29f5fe61af3d86e5722da64bed42b3ac4878c1290ae22bb2c746d13526ce1895  READ-source.zip' | sha256sum --check
+          echo 'b81e016ae63bb40aa4d3919803e5c8729843bdc64f90082f95049fb86918f7e4  READ-source.zip' | sha256sum --check
           unzip -qo READ-source.zip
           node tests/verify_site.cjs
-          git add .gitignore azure docs examples media reports src tests tools vision web
+          node tests/verify_v2.cjs
+          node tests/browser_smoke.cjs
+          git add examples reports src tests tools web
           git rm READ-source.zip
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Publish READ training, inference, source examples and auditable results'
+          git commit -m 'Publish verified READ v2.1 forecasts, evaluation, and retraining scripts'
           git push origin HEAD:main
+

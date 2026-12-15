@@ -1,0 +1,10 @@
+# Coordinate-model inference and fitting
+numpy>=1.24,<3
+scipy>=1.10,<2
+torch>=2.1,<3
+
+# Vision, video experiments, and media rendering
+opencv-python-headless>=4.8,<5
+Pillow>=10,<13
+requests>=2.31,<3
+scikit-learn>=1.3,<2
